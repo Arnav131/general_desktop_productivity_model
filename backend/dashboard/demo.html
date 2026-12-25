@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Desktop Productivity Classifier — Live Demo</title>
+    <link rel="stylesheet" href="/dashboard/static/dashboard.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div>
+          <h1>Live Activity Classifier Demo</h1>
+          <p class="subtitle">Test same-app context classification (11-class ML + personal policy layer)</p>
+        </div>
+        <div class="actions">
+          <span id="demoPill" class="pill">Loading...</span>
+          <a href="/dashboard" class="btn btn-secondary">Dashboard</a>
+          <a href="/docs" class="btn btn-link">API Docs</a>
+        </div>
+      </header>
+
+      <section class="card">
+        <form id="demoForm" class="form-grid">
+          <div class="two-col">
+            <label class="field"><span class="small muted">App Name *</span><input id="appName" class="input" required value="Visual Studio Code" /></label>
+            <label class="field"><span class="small muted">Process Name</span><input id="procName" class="input" value="Code.exe" /></label>
+          </div>
+          <label class="field"><span class="small muted">Window / Page Title</span><input id="winTitle" class="input" value="train_model.py - ml-pipeline - Visual Studio Code" /></label>
+          <div class="two-col">
+            <label class="field"><span class="small muted">Domain (optional)</span><input id="domainInput" class="input" placeholder="e.g. pytorch.org" /></label>
+            <label class="field"><span class="small muted">Sanitized URL Path (optional)</span><input id="pathInput" class="input" placeholder="e.g. /docs/stable/" /></label>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Classify Activity</button>
+            <span id="demoMsg" class="small muted"></span>
+          </div>
+        </form>
+        <div class="chips" id="presetChips"></div>
+      </section>
+
+      <section id="resultCard" class="card hidden">
+        <div class="two-col">
+          <div>
+            <span class="small muted">Layer 1 — Activity Classifier</span>
+            <div class="headline"><span id="resClass" class="badge badge-good">—</span><strong id="resConf">—</strong></div>
+            <div id="probBars" class="bars"></div>
+          </div>
+          <div class="decision-col">
+            <span class="small muted">Layer 2 — Personal Productivity Decision</span>
+            <div id="resDecision" class="decision-big">—</div>
+            <p id="resReason" class="small muted"></p>
+            <p id="resSource" class="small muted"></p>
+          </div>
+        </div>
+        <details class="details">
+          <summary class="small muted">View Raw JSON Output</summary>
+          <pre id="rawJson" class="pre"></pre>
+        </details>
+      </section>
+    </div>
+    <script src="/dashboard/static/demo.js"></script>
+  </body>
+</html>

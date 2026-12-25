@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "description": "Activity taxonomy (11 classes) and neutral app/domain categories kept strictly separate from personal productivity policy.",
+  "activity_classes": {
+    "0": "software_development",
+    "1": "technical_learning",
+    "2": "academic_study",
+    "3": "research_and_reading",
+    "4": "writing_and_planning",
+    "5": "communication",
+    "6": "entertainment",
+    "7": "social_media",
+    "8": "shopping_and_browsing",
+    "9": "system_and_idle",
+    "10": "uncertain_or_mixed"
+  },
+  "core_v1_classes": [
+    "software_development",
+    "technical_learning",
+    "academic_study",
+    "research_and_reading",
+    "writing_and_planning",
+    "communication",
+    "entertainment",
+    "social_media"
+  ],
+  "app_categories": {
+    "code.exe": "development_environment",
+    "antigravity.exe": "ai_development_environment",
+    "cursor.exe": "ai_development_environment",
+    "pycharm64.exe": "development_environment",
+    "idea64.exe": "development_environment",
+    "devenv.exe": "development_environment",
+    "windowsterminal.exe": "terminal",
+    "powershell.exe": "terminal",
+    "cmd.exe": "terminal",
+    "obsidian.exe": "knowledge_notes",
+    "notion.exe": "knowledge_notes",
+    "winword.exe": "document_editor",
+    "notepad.exe": "text_editor",
+    "acrobat.exe": "pdf_reader",
+    "sumatrapdf.exe": "pdf_reader",
+    "chrome.exe": "web_browser",
+    "brave.exe": "web_browser",
+    "msedge.exe": "web_browser",
+    "firefox.exe": "web_browser",
+    "discord.exe": "communication_app",
+    "slack.exe": "communication_app",
+    "whatsapp.exe": "communication_app",
+    "teams.exe": "communication_app",
+    "steam.exe": "gaming_platform",
+    "valorant.exe": "game",
+    "epicgameslauncher.exe": "gaming_platform",
+    "explorer.exe": "system_shell",
+    "lockapp.exe": "system_lock",
+    "settings.exe": "system_settings"
+  },
+  "domain_categories": {
+    "github.com": "development_platform",
+    "gitlab.com": "development_platform",
+    "stackoverflow.com": "technical_community",
+    "leetcode.com": "coding_practice",
+    "codeforces.com": "coding_practice",
+    "hackerrank.com": "coding_practice",
+    "pytorch.org": "technical_documentation",
+    "docs.python.org": "technical_documentation",
+    "scikit-learn.org": "technical_documentation",
+    "developer.mozilla.org": "technical_documentation",
+    "fastapi.tiangolo.com": "technical_documentation",
+    "huggingface.co": "ml_platform",
+    "kaggle.com": "ml_platform",
+    "arxiv.org": "research_papers",
+    "scholar.google.com": "research_papers",
+    "chatgpt.com": "ai_assistant",
+    "claude.ai": "ai_assistant",
+    "gemini.google.com": "ai_assistant",
+    "perplexity.ai": "ai_assistant",
+    "chat.deepseek.com": "ai_assistant",
+    "notion.so": "knowledge_notes",
+    "docs.google.com": "document_editor",
+    "wikipedia.org": "reference_knowledge",
+    "youtube.com": "video_platform",
+    "netflix.com": "streaming_platform",
+    "primevideo.com": "streaming_platform",
+    "hotstar.com": "streaming_platform",
+    "twitch.tv": "streaming_platform",
+    "instagram.com": "social_platform",
+    "x.com": "social_platform",
+    "twitter.com": "social_platform",
+    "reddit.com": "forum_social",
+    "facebook.com": "social_platform",
+    "linkedin.com": "professional_social",
+    "amazon.in": "shopping_platform",
+    "amazon.com": "shopping_platform",
+    "flipkart.com": "shopping_platform"
+  },
+  "privacy_defaults": {
+    "exclude_incognito": true,
+    "strip_query_params": true,
+    "strip_fragments": true,
+    "excluded_apps": [
+      "keepass.exe",
+      "1password.exe",
+      "bitwarden.exe"
+    ],
+    "excluded_domains": [
+      "accounts.google.com",
+      "mail.google.com",
+      "login.microsoftonline.com"
+    ]
+  },
+  "session_defaults": {
+    "poll_interval_seconds": 5,
+    "idle_threshold_seconds": 180,
+    "min_merge_gap_seconds": 10,
+    "local_api_host": "127.0.0.1",
+    "local_api_port": 8001,
+    "youtube_api_url": "http://127.0.0.1:8000"
+  },
+  "policy_defaults": {
+    "confidence_threshold": 0.60,
+    "always_productive": [
+      "software_development",
+      "technical_learning",
+      "academic_study"
+    ],
+    "always_unproductive": [
+      "entertainment",
+      "social_media",
+      "shopping_and_browsing"
+    ],
+    "needs_review": [
+      "research_and_reading",
+      "writing_and_planning",
+      "communication",
+      "uncertain_or_mixed"
+    ],
+    "excluded": [
+      "system_and_idle"
+    ]
+  },
+  "retraining": {
+    "min_new_confirmed_samples": 100,
+    "min_per_class": 10,
+    "max_macro_f1_regression": 0.0
+  }
+}

@@ -1,0 +1,2014 @@
+{
+  "generated_at_utc": "2026-12-25T17:26:44.226637Z",
+  "shared_contract": "backend.policy.decision_engine.decide_activity_status",
+  "confidence_threshold": 0.6,
+  "retrain_explanation": "In-memory deterministic refit with identical LogReg(C=3.0, class_weight='balanced', max_iter=1000, random_state=42) was used because exp_domain_text_removed_v1 and the unseen-app holdout model were never saved as disk artifacts. desktop_general_v1 was NOT overwritten and no candidate model was saved or promoted.",
+  "integrity_verification": {
+    "v1_sha256_before": "af3fe5864c2d9b24cce0b66dbfce658468c6ca55a793b63a6e9b7595bdad8c09",
+    "v1_sha256_after": "af3fe5864c2d9b24cce0b66dbfce658468c6ca55a793b63a6e9b7595bdad8c09",
+    "v1_sha256_unchanged": true,
+    "active_json_unchanged": true,
+    "promoted_or_deployed": false
+  },
+  "splits": {
+    "validation": {
+      "train_rows": 768,
+      "eval_rows": 166,
+      "exp3_baseline": {
+        "classification_metrics": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "weighted_f1": 1.0,
+          "per_class": {
+            "software_development": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 17
+            },
+            "technical_learning": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 14
+            },
+            "academic_study": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10
+            },
+            "research_and_reading": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 14
+            },
+            "writing_and_planning": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 13
+            },
+            "communication": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 21
+            },
+            "entertainment": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 18
+            },
+            "social_media": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 18
+            },
+            "shopping_and_browsing": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 17
+            },
+            "system_and_idle": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 12
+            },
+            "uncertain_or_mixed": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 12
+            }
+          },
+          "confusion_matrix": [
+            [
+              17,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              14,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              10,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              14,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              13,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              21,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              18,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              18,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              17,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              12
+            ]
+          ],
+          "labels": [
+            "software_development",
+            "technical_learning",
+            "academic_study",
+            "research_and_reading",
+            "writing_and_planning",
+            "communication",
+            "entertainment",
+            "social_media",
+            "shopping_and_browsing",
+            "system_and_idle",
+            "uncertain_or_mixed"
+          ]
+        },
+        "decision_metrics": {
+          "confidence_threshold": 0.6,
+          "review_rate_definition": "needs_review / (automatic + needs_review + user_confirmed)",
+          "total_rows": 166,
+          "non_excluded_rows": 154,
+          "excluded_count": 12,
+          "decision_counts": {
+            "automatic": 142,
+            "needs_review": 12,
+            "user_confirmed": 0,
+            "excluded": 12
+          },
+          "automatic_coverage": 0.9221,
+          "automatic_coverage_over_total": 0.8554,
+          "review_rate": 0.0779,
+          "review_rate_over_total": 0.0723,
+          "user_confirmed_coverage": 0.0,
+          "uncertain_or_mixed_predicted_count": 12,
+          "uncertain_or_mixed_predicted_rate": 0.0723,
+          "automatic_correct": 142,
+          "automatic_accuracy": 1.0,
+          "automatic_error_rate": 0.0,
+          "high_conf_incorrect_automatic": 0,
+          "review_precision": 1.0,
+          "decision_reason_counts": {
+            "high_confidence_automatic": 142,
+            "uncertain_or_mixed": 12,
+            "idle_excluded": 12
+          },
+          "incorrect_automatic_by_confidence_range": {},
+          "incorrect_automatic_error_pairs": {}
+        },
+        "confidence_metrics": {
+          "log_loss": 0.0569,
+          "brier_score": 0.0065,
+          "ece": 0.0538,
+          "confidence_distribution": {
+            "min": 0.6051,
+            "p10": 0.9139,
+            "p25": 0.9435,
+            "median": 0.9605,
+            "p75": 0.9697,
+            "p90": 0.9772,
+            "max": 0.9833,
+            "mean": 0.9462
+          },
+          "calibration_bins": [
+            {
+              "bin": "0.6-0.7",
+              "count": 1,
+              "mean_confidence": 0.6051,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.3949
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 4,
+              "mean_confidence": 0.7307,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.2693
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 8,
+              "mean_confidence": 0.8748,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.1252
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 153,
+              "mean_confidence": 0.9578,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.0422
+            }
+          ]
+        },
+        "old_unaligned_comparison": {
+          "old_review_rate_all_rows_lt_060": 0.0,
+          "old_high_conf_accuracy_all_rows_ge_060": 1.0,
+          "old_high_conf_incorrect_all_rows_ge_060": 0,
+          "delta_review_rate_new_minus_old": 0.0779,
+          "delta_high_conf_incorrect_new_minus_old": 0
+        }
+      },
+      "exp_domain_text_removed_v1": {
+        "classification_metrics": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "weighted_f1": 1.0,
+          "per_class": {
+            "software_development": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 17
+            },
+            "technical_learning": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 14
+            },
+            "academic_study": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10
+            },
+            "research_and_reading": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 14
+            },
+            "writing_and_planning": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 13
+            },
+            "communication": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 21
+            },
+            "entertainment": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 18
+            },
+            "social_media": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 18
+            },
+            "shopping_and_browsing": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 17
+            },
+            "system_and_idle": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 12
+            },
+            "uncertain_or_mixed": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 12
+            }
+          },
+          "confusion_matrix": [
+            [
+              17,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              14,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              10,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              14,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              13,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              21,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              18,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              18,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              17,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              12
+            ]
+          ],
+          "labels": [
+            "software_development",
+            "technical_learning",
+            "academic_study",
+            "research_and_reading",
+            "writing_and_planning",
+            "communication",
+            "entertainment",
+            "social_media",
+            "shopping_and_browsing",
+            "system_and_idle",
+            "uncertain_or_mixed"
+          ]
+        },
+        "decision_metrics": {
+          "confidence_threshold": 0.6,
+          "review_rate_definition": "needs_review / (automatic + needs_review + user_confirmed)",
+          "total_rows": 166,
+          "non_excluded_rows": 154,
+          "excluded_count": 12,
+          "decision_counts": {
+            "automatic": 142,
+            "needs_review": 12,
+            "user_confirmed": 0,
+            "excluded": 12
+          },
+          "automatic_coverage": 0.9221,
+          "automatic_coverage_over_total": 0.8554,
+          "review_rate": 0.0779,
+          "review_rate_over_total": 0.0723,
+          "user_confirmed_coverage": 0.0,
+          "uncertain_or_mixed_predicted_count": 12,
+          "uncertain_or_mixed_predicted_rate": 0.0723,
+          "automatic_correct": 142,
+          "automatic_accuracy": 1.0,
+          "automatic_error_rate": 0.0,
+          "high_conf_incorrect_automatic": 0,
+          "review_precision": 1.0,
+          "decision_reason_counts": {
+            "high_confidence_automatic": 142,
+            "uncertain_or_mixed": 12,
+            "idle_excluded": 12
+          },
+          "incorrect_automatic_by_confidence_range": {},
+          "incorrect_automatic_error_pairs": {}
+        },
+        "confidence_metrics": {
+          "log_loss": 0.0567,
+          "brier_score": 0.0064,
+          "ece": 0.0536,
+          "confidence_distribution": {
+            "min": 0.6066,
+            "p10": 0.9139,
+            "p25": 0.9433,
+            "median": 0.9603,
+            "p75": 0.9698,
+            "p90": 0.9772,
+            "max": 0.9838,
+            "mean": 0.9464
+          },
+          "calibration_bins": [
+            {
+              "bin": "0.6-0.7",
+              "count": 1,
+              "mean_confidence": 0.6066,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.3934
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 4,
+              "mean_confidence": 0.7328,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.2672
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 8,
+              "mean_confidence": 0.875,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.125
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 153,
+              "mean_confidence": 0.9579,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.0421
+            }
+          ]
+        },
+        "old_unaligned_comparison": {
+          "old_review_rate_all_rows_lt_060": 0.0,
+          "old_high_conf_accuracy_all_rows_ge_060": 1.0,
+          "old_high_conf_incorrect_all_rows_ge_060": 0,
+          "delta_review_rate_new_minus_old": 0.0779,
+          "delta_high_conf_incorrect_new_minus_old": 0
+        }
+      }
+    },
+    "session_grouped_test": {
+      "train_rows": 768,
+      "eval_rows": 166,
+      "exp3_baseline": {
+        "classification_metrics": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "weighted_f1": 1.0,
+          "per_class": {
+            "software_development": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 16
+            },
+            "technical_learning": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 14
+            },
+            "academic_study": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 18
+            },
+            "research_and_reading": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 19
+            },
+            "writing_and_planning": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15
+            },
+            "communication": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 11
+            },
+            "entertainment": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 13
+            },
+            "social_media": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 11
+            },
+            "shopping_and_browsing": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 19
+            },
+            "system_and_idle": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15
+            },
+            "uncertain_or_mixed": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15
+            }
+          },
+          "confusion_matrix": [
+            [
+              16,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              14,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              18,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              19,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              15,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              11,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              13,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              11,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              19,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              15,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              15
+            ]
+          ],
+          "labels": [
+            "software_development",
+            "technical_learning",
+            "academic_study",
+            "research_and_reading",
+            "writing_and_planning",
+            "communication",
+            "entertainment",
+            "social_media",
+            "shopping_and_browsing",
+            "system_and_idle",
+            "uncertain_or_mixed"
+          ]
+        },
+        "decision_metrics": {
+          "confidence_threshold": 0.6,
+          "review_rate_definition": "needs_review / (automatic + needs_review + user_confirmed)",
+          "total_rows": 166,
+          "non_excluded_rows": 151,
+          "excluded_count": 15,
+          "decision_counts": {
+            "automatic": 136,
+            "needs_review": 15,
+            "user_confirmed": 0,
+            "excluded": 15
+          },
+          "automatic_coverage": 0.9007,
+          "automatic_coverage_over_total": 0.8193,
+          "review_rate": 0.0993,
+          "review_rate_over_total": 0.0904,
+          "user_confirmed_coverage": 0.0,
+          "uncertain_or_mixed_predicted_count": 15,
+          "uncertain_or_mixed_predicted_rate": 0.0904,
+          "automatic_correct": 136,
+          "automatic_accuracy": 1.0,
+          "automatic_error_rate": 0.0,
+          "high_conf_incorrect_automatic": 0,
+          "review_precision": 1.0,
+          "decision_reason_counts": {
+            "high_confidence_automatic": 136,
+            "uncertain_or_mixed": 15,
+            "idle_excluded": 15
+          },
+          "incorrect_automatic_by_confidence_range": {},
+          "incorrect_automatic_error_pairs": {}
+        },
+        "confidence_metrics": {
+          "log_loss": 0.0645,
+          "brier_score": 0.008,
+          "ece": 0.0607,
+          "confidence_distribution": {
+            "min": 0.6661,
+            "p10": 0.9047,
+            "p25": 0.9347,
+            "median": 0.9548,
+            "p75": 0.9678,
+            "p90": 0.9735,
+            "max": 0.9838,
+            "mean": 0.9393
+          },
+          "calibration_bins": [
+            {
+              "bin": "0.6-0.7",
+              "count": 1,
+              "mean_confidence": 0.6661,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.3339
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 7,
+              "mean_confidence": 0.7461,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.2539
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 7,
+              "mean_confidence": 0.8581,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.1419
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 151,
+              "mean_confidence": 0.9538,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.0462
+            }
+          ]
+        },
+        "old_unaligned_comparison": {
+          "old_review_rate_all_rows_lt_060": 0.0,
+          "old_high_conf_accuracy_all_rows_ge_060": 1.0,
+          "old_high_conf_incorrect_all_rows_ge_060": 0,
+          "delta_review_rate_new_minus_old": 0.0993,
+          "delta_high_conf_incorrect_new_minus_old": 0
+        }
+      },
+      "exp_domain_text_removed_v1": {
+        "classification_metrics": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "weighted_f1": 1.0,
+          "per_class": {
+            "software_development": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 16
+            },
+            "technical_learning": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 14
+            },
+            "academic_study": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 18
+            },
+            "research_and_reading": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 19
+            },
+            "writing_and_planning": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15
+            },
+            "communication": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 11
+            },
+            "entertainment": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 13
+            },
+            "social_media": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 11
+            },
+            "shopping_and_browsing": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 19
+            },
+            "system_and_idle": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15
+            },
+            "uncertain_or_mixed": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15
+            }
+          },
+          "confusion_matrix": [
+            [
+              16,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              14,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              18,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              19,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              15,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              11,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              13,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              11,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              19,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              15,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              15
+            ]
+          ],
+          "labels": [
+            "software_development",
+            "technical_learning",
+            "academic_study",
+            "research_and_reading",
+            "writing_and_planning",
+            "communication",
+            "entertainment",
+            "social_media",
+            "shopping_and_browsing",
+            "system_and_idle",
+            "uncertain_or_mixed"
+          ]
+        },
+        "decision_metrics": {
+          "confidence_threshold": 0.6,
+          "review_rate_definition": "needs_review / (automatic + needs_review + user_confirmed)",
+          "total_rows": 166,
+          "non_excluded_rows": 151,
+          "excluded_count": 15,
+          "decision_counts": {
+            "automatic": 136,
+            "needs_review": 15,
+            "user_confirmed": 0,
+            "excluded": 15
+          },
+          "automatic_coverage": 0.9007,
+          "automatic_coverage_over_total": 0.8193,
+          "review_rate": 0.0993,
+          "review_rate_over_total": 0.0904,
+          "user_confirmed_coverage": 0.0,
+          "uncertain_or_mixed_predicted_count": 15,
+          "uncertain_or_mixed_predicted_rate": 0.0904,
+          "automatic_correct": 136,
+          "automatic_accuracy": 1.0,
+          "automatic_error_rate": 0.0,
+          "high_conf_incorrect_automatic": 0,
+          "review_precision": 1.0,
+          "decision_reason_counts": {
+            "high_confidence_automatic": 136,
+            "uncertain_or_mixed": 15,
+            "idle_excluded": 15
+          },
+          "incorrect_automatic_by_confidence_range": {},
+          "incorrect_automatic_error_pairs": {}
+        },
+        "confidence_metrics": {
+          "log_loss": 0.0642,
+          "brier_score": 0.0079,
+          "ece": 0.0605,
+          "confidence_distribution": {
+            "min": 0.6618,
+            "p10": 0.9061,
+            "p25": 0.9342,
+            "median": 0.9546,
+            "p75": 0.9687,
+            "p90": 0.9732,
+            "max": 0.9831,
+            "mean": 0.9395
+          },
+          "calibration_bins": [
+            {
+              "bin": "0.6-0.7",
+              "count": 1,
+              "mean_confidence": 0.6618,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.3382
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 6,
+              "mean_confidence": 0.741,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.259
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 8,
+              "mean_confidence": 0.8509,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.1491
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 151,
+              "mean_confidence": 0.954,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.046
+            }
+          ]
+        },
+        "old_unaligned_comparison": {
+          "old_review_rate_all_rows_lt_060": 0.0,
+          "old_high_conf_accuracy_all_rows_ge_060": 1.0,
+          "old_high_conf_incorrect_all_rows_ge_060": 0,
+          "delta_review_rate_new_minus_old": 0.0993,
+          "delta_high_conf_incorrect_new_minus_old": 0
+        }
+      }
+    },
+    "unseen_app_holdout": {
+      "train_rows": 789,
+      "eval_rows": 311,
+      "exp3_baseline": {
+        "classification_metrics": {
+          "accuracy": 0.7138,
+          "macro_f1": 0.599,
+          "weighted_f1": 0.6666,
+          "per_class": {
+            "software_development": {
+              "precision": 0.7419,
+              "recall": 1.0,
+              "f1": 0.8519,
+              "support": 23
+            },
+            "technical_learning": {
+              "precision": 0.625,
+              "recall": 1.0,
+              "f1": 0.7692,
+              "support": 55
+            },
+            "academic_study": {
+              "precision": 0.5652,
+              "recall": 1.0,
+              "f1": 0.7222,
+              "support": 13
+            },
+            "research_and_reading": {
+              "precision": 1.0,
+              "recall": 0.3871,
+              "f1": 0.5581,
+              "support": 31
+            },
+            "writing_and_planning": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 10
+            },
+            "communication": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 19
+            },
+            "entertainment": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 26
+            },
+            "social_media": {
+              "precision": 0.573,
+              "recall": 1.0,
+              "f1": 0.7286,
+              "support": 51
+            },
+            "shopping_and_browsing": {
+              "precision": 1.0,
+              "recall": 0.449,
+              "f1": 0.6197,
+              "support": 49
+            },
+            "system_and_idle": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0
+            },
+            "uncertain_or_mixed": {
+              "precision": 1.0,
+              "recall": 0.5882,
+              "f1": 0.7407,
+              "support": 34
+            }
+          },
+          "confusion_matrix": [
+            [
+              23,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              55,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              13,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              19,
+              0,
+              12,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              10,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              11,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              26,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              51,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              27,
+              22,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              14,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              20
+            ]
+          ],
+          "labels": [
+            "software_development",
+            "technical_learning",
+            "academic_study",
+            "research_and_reading",
+            "writing_and_planning",
+            "communication",
+            "entertainment",
+            "social_media",
+            "shopping_and_browsing",
+            "system_and_idle",
+            "uncertain_or_mixed"
+          ]
+        },
+        "decision_metrics": {
+          "confidence_threshold": 0.6,
+          "review_rate_definition": "needs_review / (automatic + needs_review + user_confirmed)",
+          "total_rows": 311,
+          "non_excluded_rows": 311,
+          "excluded_count": 0,
+          "decision_counts": {
+            "automatic": 197,
+            "needs_review": 114,
+            "user_confirmed": 0,
+            "excluded": 0
+          },
+          "automatic_coverage": 0.6334,
+          "automatic_coverage_over_total": 0.6334,
+          "review_rate": 0.3666,
+          "review_rate_over_total": 0.3666,
+          "user_confirmed_coverage": 0.0,
+          "uncertain_or_mixed_predicted_count": 20,
+          "uncertain_or_mixed_predicted_rate": 0.0643,
+          "automatic_correct": 143,
+          "automatic_accuracy": 0.7259,
+          "automatic_error_rate": 0.2741,
+          "high_conf_incorrect_automatic": 54,
+          "review_precision": 0.4825,
+          "decision_reason_counts": {
+            "low_confidence": 94,
+            "high_confidence_automatic": 197,
+            "uncertain_or_mixed": 20
+          },
+          "incorrect_automatic_by_confidence_range": {
+            "0.60-0.70": 15,
+            "0.70-0.80": 38,
+            "0.80-0.90": 1
+          },
+          "incorrect_automatic_error_pairs": {
+            "shopping_and_browsing -> social_media": 27,
+            "research_and_reading -> technical_learning": 19,
+            "uncertain_or_mixed -> technical_learning": 8
+          }
+        },
+        "confidence_metrics": {
+          "log_loss": 1.2945,
+          "brier_score": 0.509,
+          "ece": 0.2324,
+          "confidence_distribution": {
+            "min": 0.1941,
+            "p10": 0.2538,
+            "p25": 0.4791,
+            "median": 0.731,
+            "p75": 0.8214,
+            "p90": 0.8834,
+            "max": 0.9659,
+            "mean": 0.6429
+          },
+          "calibration_bins": [
+            {
+              "bin": "0.1-0.2",
+              "count": 2,
+              "mean_confidence": 0.1965,
+              "empirical_accuracy": 0.5,
+              "abs_gap": 0.3035
+            },
+            {
+              "bin": "0.2-0.3",
+              "count": 50,
+              "mean_confidence": 0.2476,
+              "empirical_accuracy": 0.64,
+              "abs_gap": 0.3924
+            },
+            {
+              "bin": "0.3-0.4",
+              "count": 13,
+              "mean_confidence": 0.3448,
+              "empirical_accuracy": 0.6154,
+              "abs_gap": 0.2706
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 14,
+              "mean_confidence": 0.4566,
+              "empirical_accuracy": 0.7857,
+              "abs_gap": 0.3291
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 35,
+              "mean_confidence": 0.5504,
+              "empirical_accuracy": 0.7714,
+              "abs_gap": 0.221
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 26,
+              "mean_confidence": 0.6526,
+              "empirical_accuracy": 0.4231,
+              "abs_gap": 0.2296
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 78,
+              "mean_confidence": 0.7582,
+              "empirical_accuracy": 0.5128,
+              "abs_gap": 0.2454
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 71,
+              "mean_confidence": 0.8485,
+              "empirical_accuracy": 0.9859,
+              "abs_gap": 0.1374
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 22,
+              "mean_confidence": 0.9403,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.0597
+            }
+          ]
+        },
+        "old_unaligned_comparison": {
+          "old_review_rate_all_rows_lt_060": 0.3666,
+          "old_high_conf_accuracy_all_rows_ge_060": 0.7259,
+          "old_high_conf_incorrect_all_rows_ge_060": 54,
+          "delta_review_rate_new_minus_old": 0.0,
+          "delta_high_conf_incorrect_new_minus_old": 0
+        }
+      },
+      "exp_domain_text_removed_v1": {
+        "classification_metrics": {
+          "accuracy": 0.7042,
+          "macro_f1": 0.5959,
+          "weighted_f1": 0.6591,
+          "per_class": {
+            "software_development": {
+              "precision": 0.7931,
+              "recall": 1.0,
+              "f1": 0.8846,
+              "support": 23
+            },
+            "technical_learning": {
+              "precision": 0.55,
+              "recall": 1.0,
+              "f1": 0.7097,
+              "support": 55
+            },
+            "academic_study": {
+              "precision": 0.5652,
+              "recall": 1.0,
+              "f1": 0.7222,
+              "support": 13
+            },
+            "research_and_reading": {
+              "precision": 1.0,
+              "recall": 0.3871,
+              "f1": 0.5581,
+              "support": 31
+            },
+            "writing_and_planning": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 10
+            },
+            "communication": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 19
+            },
+            "entertainment": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 26
+            },
+            "social_media": {
+              "precision": 0.6125,
+              "recall": 0.9608,
+              "f1": 0.7481,
+              "support": 51
+            },
+            "shopping_and_browsing": {
+              "precision": 1.0,
+              "recall": 0.449,
+              "f1": 0.6197,
+              "support": 49
+            },
+            "system_and_idle": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0
+            },
+            "uncertain_or_mixed": {
+              "precision": 1.0,
+              "recall": 0.5588,
+              "f1": 0.717,
+              "support": 34
+            }
+          },
+          "confusion_matrix": [
+            [
+              23,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              55,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              13,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              19,
+              0,
+              12,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              10,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              6,
+              9,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              26,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              49,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              27,
+              22,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              15,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              19
+            ]
+          ],
+          "labels": [
+            "software_development",
+            "technical_learning",
+            "academic_study",
+            "research_and_reading",
+            "writing_and_planning",
+            "communication",
+            "entertainment",
+            "social_media",
+            "shopping_and_browsing",
+            "system_and_idle",
+            "uncertain_or_mixed"
+          ]
+        },
+        "decision_metrics": {
+          "confidence_threshold": 0.6,
+          "review_rate_definition": "needs_review / (automatic + needs_review + user_confirmed)",
+          "total_rows": 311,
+          "non_excluded_rows": 311,
+          "excluded_count": 0,
+          "decision_counts": {
+            "automatic": 178,
+            "needs_review": 133,
+            "user_confirmed": 0,
+            "excluded": 0
+          },
+          "automatic_coverage": 0.5723,
+          "automatic_coverage_over_total": 0.5723,
+          "review_rate": 0.4277,
+          "review_rate_over_total": 0.4277,
+          "user_confirmed_coverage": 0.0,
+          "uncertain_or_mixed_predicted_count": 19,
+          "uncertain_or_mixed_predicted_rate": 0.0611,
+          "automatic_correct": 147,
+          "automatic_accuracy": 0.8258,
+          "automatic_error_rate": 0.1742,
+          "high_conf_incorrect_automatic": 31,
+          "review_precision": 0.6015,
+          "decision_reason_counts": {
+            "low_confidence": 114,
+            "high_confidence_automatic": 178,
+            "uncertain_or_mixed": 19
+          },
+          "incorrect_automatic_by_confidence_range": {
+            "0.60-0.70": 18,
+            "0.70-0.80": 13
+          },
+          "incorrect_automatic_error_pairs": {
+            "research_and_reading -> technical_learning": 17,
+            "uncertain_or_mixed -> technical_learning": 13,
+            "shopping_and_browsing -> social_media": 1
+          }
+        },
+        "confidence_metrics": {
+          "log_loss": 1.2123,
+          "brier_score": 0.4731,
+          "ece": 0.1482,
+          "confidence_distribution": {
+            "min": 0.1729,
+            "p10": 0.2356,
+            "p25": 0.4759,
+            "median": 0.6627,
+            "p75": 0.828,
+            "p90": 0.8948,
+            "max": 0.9672,
+            "mean": 0.6223
+          },
+          "calibration_bins": [
+            {
+              "bin": "0.1-0.2",
+              "count": 9,
+              "mean_confidence": 0.184,
+              "empirical_accuracy": 0.0,
+              "abs_gap": 0.184
+            },
+            {
+              "bin": "0.2-0.3",
+              "count": 46,
+              "mean_confidence": 0.2407,
+              "empirical_accuracy": 0.7174,
+              "abs_gap": 0.4767
+            },
+            {
+              "bin": "0.3-0.4",
+              "count": 10,
+              "mean_confidence": 0.3497,
+              "empirical_accuracy": 0.5,
+              "abs_gap": 0.1503
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 23,
+              "mean_confidence": 0.4659,
+              "empirical_accuracy": 0.3478,
+              "abs_gap": 0.1181
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 45,
+              "mean_confidence": 0.5517,
+              "empirical_accuracy": 0.5778,
+              "abs_gap": 0.0261
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 37,
+              "mean_confidence": 0.656,
+              "empirical_accuracy": 0.5135,
+              "abs_gap": 0.1425
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 49,
+              "mean_confidence": 0.7483,
+              "empirical_accuracy": 0.7347,
+              "abs_gap": 0.0136
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 67,
+              "mean_confidence": 0.8561,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.1439
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 25,
+              "mean_confidence": 0.9383,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.0617
+            }
+          ]
+        },
+        "old_unaligned_comparison": {
+          "old_review_rate_all_rows_lt_060": 0.4277,
+          "old_high_conf_accuracy_all_rows_ge_060": 0.8258,
+          "old_high_conf_incorrect_all_rows_ge_060": 31,
+          "delta_review_rate_new_minus_old": 0.0,
+          "delta_high_conf_incorrect_new_minus_old": 0
+        }
+      }
+    }
+  }
+}

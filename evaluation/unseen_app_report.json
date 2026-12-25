@@ -1,0 +1,694 @@
+{
+  "generated_at_utc": "2026-12-25T17:16:15.029369Z",
+  "note": "All evaluations use fresh clones of desktop_general_v1; saved artifact is untouched.",
+  "session_grouped_holdout": {
+    "train_rows": 768,
+    "eval_rows": 166,
+    "present_eval_classes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "accuracy": 1.0,
+    "weighted_f1": 1.0,
+    "macro_f1_present_only": 1.0,
+    "log_loss": 0.0645,
+    "brier_score": 0.008,
+    "ece": 0.0607,
+    "review_rate": 0.0,
+    "high_conf_accuracy": 1.0
+  },
+  "chronological_holdout": {
+    "train_rows": 880,
+    "eval_rows": 220,
+    "present_eval_classes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "accuracy": 1.0,
+    "weighted_f1": 1.0,
+    "macro_f1_present_only": 1.0,
+    "log_loss": 0.047,
+    "brier_score": 0.0041,
+    "ece": 0.0451,
+    "review_rate": 0.0,
+    "high_conf_accuracy": 1.0
+  },
+  "leave_one_app_out": {
+    "Acrobat.exe": {
+      "train_rows": 1083,
+      "eval_rows": 17,
+      "present_eval_classes": [
+        2
+      ],
+      "accuracy": 1.0,
+      "weighted_f1": 1.0,
+      "macro_f1_present_only": 1.0,
+      "log_loss": 0.5275,
+      "brier_score": 0.2259,
+      "ece": 0.3989,
+      "review_rate": 0.4706,
+      "high_conf_accuracy": 1.0
+    },
+    "Antigravity.exe": {
+      "train_rows": 1083,
+      "eval_rows": 17,
+      "present_eval_classes": [
+        0
+      ],
+      "accuracy": 1.0,
+      "weighted_f1": 1.0,
+      "macro_f1_present_only": 1.0,
+      "log_loss": 0.2629,
+      "brier_score": 0.0765,
+      "ece": 0.2205,
+      "review_rate": 0.1176,
+      "high_conf_accuracy": 1.0
+    },
+    "Code.exe": {
+      "train_rows": 1034,
+      "eval_rows": 66,
+      "present_eval_classes": [
+        0,
+        4,
+        8,
+        10
+      ],
+      "accuracy": 0.1818,
+      "weighted_f1": 0.1322,
+      "macro_f1_present_only": 0.1455,
+      "log_loss": 3.2657,
+      "brier_score": 1.038,
+      "ece": 0.3223,
+      "review_rate": 1.0,
+      "high_conf_accuracy": null
+    },
+    "Cursor.exe": {
+      "train_rows": 1087,
+      "eval_rows": 13,
+      "present_eval_classes": [
+        0
+      ],
+      "accuracy": 1.0,
+      "weighted_f1": 1.0,
+      "macro_f1_present_only": 1.0,
+      "log_loss": 0.047,
+      "brier_score": 0.0025,
+      "ece": 0.0459,
+      "review_rate": 0.0,
+      "high_conf_accuracy": 1.0
+    },
+    "Discord.exe": {
+      "train_rows": 1071,
+      "eval_rows": 29,
+      "present_eval_classes": [
+        5,
+        6
+      ],
+      "accuracy": 0.6207,
+      "weighted_f1": 0.4754,
+      "macro_f1_present_only": 0.383,
+      "log_loss": 1.6467,
+      "brier_score": 0.6572,
+      "ece": 0.3702,
+      "review_rate": 0.0,
+      "high_conf_accuracy": 0.6207
+    },
+    "LockApp.exe": {
+      "train_rows": 1084,
+      "eval_rows": 16,
+      "present_eval_classes": [
+        9
+      ],
+      "accuracy": 1.0,
+      "weighted_f1": 1.0,
+      "macro_f1_present_only": 1.0,
+      "log_loss": 0.3207,
+      "brier_score": 0.0864,
+      "ece": 0.2741,
+      "review_rate": 0.0,
+      "high_conf_accuracy": 1.0
+    },
+    "Notion.exe": {
+      "train_rows": 1043,
+      "eval_rows": 57,
+      "present_eval_classes": [
+        2,
+        4,
+        9
+      ],
+      "accuracy": 0.4737,
+      "weighted_f1": 0.3739,
+      "macro_f1_present_only": 0.333,
+      "log_loss": 1.4506,
+      "brier_score": 0.7267,
+      "ece": 0.1616,
+      "review_rate": 0.8772,
+      "high_conf_accuracy": 0.1429
+    },
+    "Obsidian.exe": {
+      "train_rows": 1077,
+      "eval_rows": 23,
+      "present_eval_classes": [
+        2,
+        4
+      ],
+      "accuracy": 0.5652,
+      "weighted_f1": 0.4082,
+      "macro_f1_present_only": 0.3611,
+      "log_loss": 1.145,
+      "brier_score": 0.5526,
+      "ece": 0.141,
+      "review_rate": 0.7391,
+      "high_conf_accuracy": 1.0
+    },
+    "SumatraPDF.exe": {
+      "train_rows": 1067,
+      "eval_rows": 33,
+      "present_eval_classes": [
+        2,
+        3
+      ],
+      "accuracy": 0.5152,
+      "weighted_f1": 0.3503,
+      "macro_f1_present_only": 0.34,
+      "log_loss": 2.3763,
+      "brier_score": 0.7958,
+      "ece": 0.3746,
+      "review_rate": 0.0,
+      "high_conf_accuracy": 0.5152
+    },
+    "WINWORD.EXE": {
+      "train_rows": 1060,
+      "eval_rows": 40,
+      "present_eval_classes": [
+        2,
+        4
+      ],
+      "accuracy": 0.425,
+      "weighted_f1": 0.425,
+      "macro_f1_present_only": 0.3333,
+      "log_loss": 1.8507,
+      "brier_score": 0.7953,
+      "ece": 0.2745,
+      "review_rate": 0.925,
+      "high_conf_accuracy": 1.0
+    },
+    "WhatsApp.exe": {
+      "train_rows": 1069,
+      "eval_rows": 31,
+      "present_eval_classes": [
+        5
+      ],
+      "accuracy": 1.0,
+      "weighted_f1": 1.0,
+      "macro_f1_present_only": 1.0,
+      "log_loss": 0.2124,
+      "brier_score": 0.0535,
+      "ece": 0.1841,
+      "review_rate": 0.0,
+      "high_conf_accuracy": 1.0
+    },
+    "WindowsTerminal.exe": {
+      "train_rows": 1088,
+      "eval_rows": 12,
+      "present_eval_classes": [
+        0
+      ],
+      "accuracy": 0.1667,
+      "weighted_f1": 0.2857,
+      "macro_f1_present_only": 0.1429,
+      "log_loss": 2.1116,
+      "brier_score": 0.9432,
+      "ece": 0.3441,
+      "review_rate": 1.0,
+      "high_conf_accuracy": null
+    },
+    "brave.exe": {
+      "train_rows": 825,
+      "eval_rows": 275,
+      "present_eval_classes": [
+        0,
+        1,
+        3,
+        5,
+        6,
+        7,
+        8,
+        10
+      ],
+      "accuracy": 0.7127,
+      "weighted_f1": 0.6744,
+      "macro_f1_present_only": 0.644,
+      "log_loss": 1.3633,
+      "brier_score": 0.5301,
+      "ece": 0.262,
+      "review_rate": 0.3455,
+      "high_conf_accuracy": 0.6944
+    },
+    "chrome.exe": {
+      "train_rows": 794,
+      "eval_rows": 306,
+      "present_eval_classes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        10
+      ],
+      "accuracy": 0.5752,
+      "weighted_f1": 0.5479,
+      "macro_f1_present_only": 0.5086,
+      "log_loss": 1.3736,
+      "brier_score": 0.5256,
+      "ece": 0.1512,
+      "review_rate": 0.4739,
+      "high_conf_accuracy": 0.8758
+    },
+    "explorer.exe": {
+      "train_rows": 1083,
+      "eval_rows": 17,
+      "present_eval_classes": [
+        9
+      ],
+      "accuracy": 1.0,
+      "weighted_f1": 1.0,
+      "macro_f1_present_only": 1.0,
+      "log_loss": 0.8891,
+      "brier_score": 0.3993,
+      "ece": 0.5885,
+      "review_rate": 1.0,
+      "high_conf_accuracy": null
+    },
+    "notepad.exe": {
+      "train_rows": 1063,
+      "eval_rows": 37,
+      "present_eval_classes": [
+        4,
+        10
+      ],
+      "accuracy": 0.0,
+      "weighted_f1": 0.0,
+      "macro_f1_present_only": 0.0,
+      "log_loss": 3.4056,
+      "brier_score": 1.1809,
+      "ece": 0.4539,
+      "review_rate": 1.0,
+      "high_conf_accuracy": null
+    },
+    "settings.exe": {
+      "train_rows": 1079,
+      "eval_rows": 21,
+      "present_eval_classes": [
+        9
+      ],
+      "accuracy": 1.0,
+      "weighted_f1": 1.0,
+      "macro_f1_present_only": 1.0,
+      "log_loss": 0.9588,
+      "brier_score": 0.443,
+      "ece": 0.6161,
+      "review_rate": 1.0,
+      "high_conf_accuracy": null
+    },
+    "slack.exe": {
+      "train_rows": 1085,
+      "eval_rows": 15,
+      "present_eval_classes": [
+        5
+      ],
+      "accuracy": 1.0,
+      "weighted_f1": 1.0,
+      "macro_f1_present_only": 1.0,
+      "log_loss": 0.3498,
+      "brier_score": 0.1069,
+      "ece": 0.293,
+      "review_rate": 0.0,
+      "high_conf_accuracy": 1.0
+    },
+    "steam.exe": {
+      "train_rows": 1090,
+      "eval_rows": 10,
+      "present_eval_classes": [
+        6
+      ],
+      "accuracy": 0.0,
+      "weighted_f1": 0.0,
+      "macro_f1_present_only": 0.0,
+      "log_loss": 2.8859,
+      "brier_score": 1.0649,
+      "ece": 0.332,
+      "review_rate": 1.0,
+      "high_conf_accuracy": null
+    },
+    "teams.exe": {
+      "train_rows": 1083,
+      "eval_rows": 17,
+      "present_eval_classes": [
+        5
+      ],
+      "accuracy": 1.0,
+      "weighted_f1": 1.0,
+      "macro_f1_present_only": 1.0,
+      "log_loss": 0.3231,
+      "brier_score": 0.0997,
+      "ece": 0.2754,
+      "review_rate": 0.0,
+      "high_conf_accuracy": 1.0
+    },
+    "valorant.exe": {
+      "train_rows": 1081,
+      "eval_rows": 19,
+      "present_eval_classes": [
+        6
+      ],
+      "accuracy": 0.0,
+      "weighted_f1": 0.0,
+      "macro_f1_present_only": 0.0,
+      "log_loss": 3.4693,
+      "brier_score": 1.254,
+      "ece": 0.5287,
+      "review_rate": 1.0,
+      "high_conf_accuracy": null
+    }
+  },
+  "leave_one_domain_out": {
+    "amazon.com": {
+      "train_rows": 1083,
+      "eval_rows": 17,
+      "present_eval_classes": [
+        8
+      ],
+      "accuracy": 1.0,
+      "weighted_f1": 1.0,
+      "macro_f1_present_only": 1.0,
+      "log_loss": 0.0621,
+      "brier_score": 0.0042,
+      "ece": 0.0602,
+      "review_rate": 0.0,
+      "high_conf_accuracy": 1.0
+    },
+    "amazon.in": {
+      "train_rows": 1082,
+      "eval_rows": 18,
+      "present_eval_classes": [
+        8
+      ],
+      "accuracy": 1.0,
+      "weighted_f1": 1.0,
+      "macro_f1_present_only": 1.0,
+      "log_loss": 0.1679,
+      "brier_score": 0.0271,
+      "ece": 0.1544,
+      "review_rate": 0.0,
+      "high_conf_accuracy": 1.0
+    },
+    "arxiv.org": {
+      "train_rows": 1080,
+      "eval_rows": 20,
+      "present_eval_classes": [
+        3
+      ],
+      "accuracy": 1.0,
+      "weighted_f1": 1.0,
+      "macro_f1_present_only": 1.0,
+      "log_loss": 0.2016,
+      "brier_score": 0.0421,
+      "ece": 0.1814,
+      "review_rate": 0.0,
+      "high_conf_accuracy": 1.0
+    },
+    "chatgpt.com": {
+      "train_rows": 1073,
+      "eval_rows": 27,
+      "present_eval_classes": [
+        1,
+        10
+      ],
+      "accuracy": 0.3333,
+      "weighted_f1": 0.2889,
+      "macro_f1_present_only": 0.2,
+      "log_loss": 1.9148,
+      "brier_score": 0.8038,
+      "ece": 0.2892,
+      "review_rate": 0.963,
+      "high_conf_accuracy": 1.0
+    },
+    "docs.google.com": {
+      "train_rows": 1062,
+      "eval_rows": 38,
+      "present_eval_classes": [
+        2,
+        4
+      ],
+      "accuracy": 0.0,
+      "weighted_f1": 0.0,
+      "macro_f1_present_only": 0.0,
+      "log_loss": 3.732,
+      "brier_score": 1.0878,
+      "ece": 0.2292,
+      "review_rate": 1.0,
+      "high_conf_accuracy": null
+    },
+    "facebook.com": {
+      "train_rows": 1084,
+      "eval_rows": 16,
+      "present_eval_classes": [
+        7
+      ],
+      "accuracy": 1.0,
+      "weighted_f1": 1.0,
+      "macro_f1_present_only": 1.0,
+      "log_loss": 0.0549,
+      "brier_score": 0.0033,
+      "ece": 0.0534,
+      "review_rate": 0.0,
+      "high_conf_accuracy": 1.0
+    },
+    "fastapi.tiangolo.com": {
+      "train_rows": 1085,
+      "eval_rows": 15,
+      "present_eval_classes": [
+        1
+      ],
+      "accuracy": 1.0,
+      "weighted_f1": 1.0,
+      "macro_f1_present_only": 1.0,
+      "log_loss": 0.0912,
+      "brier_score": 0.0092,
+      "ece": 0.087,
+      "review_rate": 0.0,
+      "high_conf_accuracy": 1.0
+    },
+    "flipkart.com": {
+      "train_rows": 1078,
+      "eval_rows": 22,
+      "present_eval_classes": [
+        8
+      ],
+      "accuracy": 1.0,
+      "weighted_f1": 1.0,
+      "macro_f1_present_only": 1.0,
+      "log_loss": 0.6559,
+      "brier_score": 0.264,
+      "ece": 0.4798,
+      "review_rate": 1.0,
+      "high_conf_accuracy": null
+    },
+    "github.com": {
+      "train_rows": 1078,
+      "eval_rows": 22,
+      "present_eval_classes": [
+        0
+      ],
+      "accuracy": 0.6364,
+      "weighted_f1": 0.7778,
+      "macro_f1_present_only": 0.2593,
+      "log_loss": 1.5606,
+      "brier_score": 0.7131,
+      "ece": 0.3919,
+      "review_rate": 1.0,
+      "high_conf_accuracy": null
+    },
+    "google.com": {
+      "train_rows": 1084,
+      "eval_rows": 16,
+      "present_eval_classes": [
+        10
+      ],
+      "accuracy": 0.4375,
+      "weighted_f1": 0.6087,
+      "macro_f1_present_only": 0.3043,
+      "log_loss": 1.2662,
+      "brier_score": 0.6271,
+      "ece": 0.305,
+      "review_rate": 1.0,
+      "high_conf_accuracy": null
+    },
+    "linkedin.com": {
+      "train_rows": 1061,
+      "eval_rows": 39,
+      "present_eval_classes": [
+        5,
+        7
+      ],
+      "accuracy": 0.5128,
+      "weighted_f1": 0.4186,
+      "macro_f1_present_only": 0.2041,
+      "log_loss": 2.7725,
+      "brier_score": 0.7557,
+      "ece": 0.4038,
+      "review_rate": 1.0,
+      "high_conf_accuracy": null
+    },
+    "medium.com": {
+      "train_rows": 1080,
+      "eval_rows": 20,
+      "present_eval_classes": [
+        10
+      ],
+      "accuracy": 1.0,
+      "weighted_f1": 1.0,
+      "macro_f1_present_only": 1.0,
+      "log_loss": 0.4489,
+      "brier_score": 0.1486,
+      "ece": 0.3605,
+      "review_rate": 0.15,
+      "high_conf_accuracy": 1.0
+    },
+    "perplexity.ai": {
+      "train_rows": 1081,
+      "eval_rows": 19,
+      "present_eval_classes": [
+        3
+      ],
+      "accuracy": 0.0,
+      "weighted_f1": 0.0,
+      "macro_f1_present_only": 0.0,
+      "log_loss": 3.4398,
+      "brier_score": 1.5266,
+      "ece": 0.7602,
+      "review_rate": 0.0,
+      "high_conf_accuracy": 0.0
+    },
+    "reddit.com": {
+      "train_rows": 1053,
+      "eval_rows": 47,
+      "present_eval_classes": [
+        7,
+        8
+      ],
+      "accuracy": 0.0638,
+      "weighted_f1": 0.1198,
+      "macro_f1_present_only": 0.0466,
+      "log_loss": 2.0263,
+      "brier_score": 0.8502,
+      "ece": 0.1008,
+      "review_rate": 1.0,
+      "high_conf_accuracy": null
+    },
+    "twitter.com": {
+      "train_rows": 1081,
+      "eval_rows": 19,
+      "present_eval_classes": [
+        7
+      ],
+      "accuracy": 1.0,
+      "weighted_f1": 1.0,
+      "macro_f1_present_only": 1.0,
+      "log_loss": 0.1846,
+      "brier_score": 0.0324,
+      "ece": 0.1683,
+      "review_rate": 0.0,
+      "high_conf_accuracy": 1.0
+    },
+    "wikipedia.org": {
+      "train_rows": 1067,
+      "eval_rows": 33,
+      "present_eval_classes": [
+        3
+      ],
+      "accuracy": 0.0,
+      "weighted_f1": 0.0,
+      "macro_f1_present_only": 0.0,
+      "log_loss": 2.3466,
+      "brier_score": 0.9685,
+      "ece": 0.2977,
+      "review_rate": 1.0,
+      "high_conf_accuracy": null
+    },
+    "x.com": {
+      "train_rows": 1085,
+      "eval_rows": 15,
+      "present_eval_classes": [
+        7
+      ],
+      "accuracy": 1.0,
+      "weighted_f1": 1.0,
+      "macro_f1_present_only": 1.0,
+      "log_loss": 0.0609,
+      "brier_score": 0.0039,
+      "ece": 0.0591,
+      "review_rate": 0.0,
+      "high_conf_accuracy": 1.0
+    }
+  },
+  "mixed_unseen_app_holdout": {
+    "holdout_apps": [
+      "Cursor.exe",
+      "Obsidian.exe",
+      "brave.exe"
+    ],
+    "train_rows": 789,
+    "eval_rows": 311,
+    "present_eval_classes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10
+    ],
+    "accuracy": 0.7138,
+    "weighted_f1": 0.6666,
+    "macro_f1_present_only": 0.599,
+    "log_loss": 1.2945,
+    "brier_score": 0.509,
+    "ece": 0.2324,
+    "review_rate": 0.3666,
+    "high_conf_accuracy": 0.7259
+  },
+  "summary_averages": {
+    "loao_mean_accuracy": 0.6303,
+    "loao_min_accuracy": 0.0,
+    "loao_worst_app": "notepad.exe",
+    "lodo_mean_accuracy": 0.6461,
+    "lodo_min_accuracy": 0.0,
+    "lodo_worst_domain": "docs.google.com"
+  }
+}

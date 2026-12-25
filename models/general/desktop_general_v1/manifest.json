@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "model_version": "desktop_general_v1",
+  "model_name": "LogReg(C=3.0)|word+char+struct",
+  "model_family": "LogisticRegression",
+  "dataset_provenance": "synthetic_bootstrap_v1",
+  "excluded_columns": [
+    "activity_class_id",
+    "activity_label",
+    "label_status",
+    "notes",
+    "personal_productivity",
+    "reviewed_at",
+    "sample_id",
+    "session_id",
+    "source",
+    "timestamp"
+  ],
+  "params": {
+    "C": 3.0,
+    "calibration": "native_proba",
+    "structured": true,
+    "text_mode": "word_char"
+  },
+  "activity_classes": {
+    "0": "software_development",
+    "1": "technical_learning",
+    "2": "academic_study",
+    "3": "research_and_reading",
+    "4": "writing_and_planning",
+    "5": "communication",
+    "6": "entertainment",
+    "7": "social_media",
+    "8": "shopping_and_browsing",
+    "9": "system_and_idle",
+    "10": "uncertain_or_mixed"
+  },
+  "val_metrics": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "log_loss": 0.0569,
+    "brier_score": 0.0065,
+    "ece": 0.0538
+  },
+  "test_metrics_session_grouped": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "log_loss": 0.0645,
+    "brier_score": 0.008,
+    "ece": 0.0607
+  },
+  "test_metrics_unseen_apps": {
+    "holdout_apps": [
+      "Cursor.exe",
+      "Obsidian.exe",
+      "brave.exe"
+    ],
+    "accuracy": 0.7138,
+    "weighted_f1": 0.6666,
+    "log_loss": 1.2945
+  },
+  "pipeline_file": "pipeline.joblib",
+  "pipeline_sha256": "af3fe5864c2d9b24cce0b66dbfce658468c6ca55a793b63a6e9b7595bdad8c09",
+  "pipeline_size_bytes": 403937,
+  "sklearn_version": "1.6.1",
+  "python_version": "3.10.9",
+  "created_at_utc": "2026-12-25T16:58:51.077231Z"
+}
