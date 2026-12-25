@@ -15,7 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from backend.api import activity, analytics, browser, desktop, feedback, models, training
+from backend.api import activity, analytics, browser, desktop, feedback, models, training, unified
 from backend.config import APP_NAME, APP_VERSION, SCHEMA_VERSION, get_db_path
 from backend.schemas.events import HealthResponse
 from backend.storage.database import count_rows, init_db
@@ -40,6 +40,7 @@ app.include_router(models.router)
 app.include_router(feedback.router)
 app.include_router(training.router)
 app.include_router(analytics.router)
+app.include_router(unified.router)
 
 DASHBOARD_DIR = Path(__file__).resolve().parent / "dashboard"
 if DASHBOARD_DIR.is_dir():
@@ -74,6 +75,8 @@ def root():
             "daily_analytics": "/api/v1/analytics/daily",
             "weekly_analytics": "/api/v1/analytics/weekly",
             "review_queue": "/api/v1/feedback/review-queue",
+            "unified_status": "/api/v1/unified/status",
+            "unified_timeline": "/api/v1/unified/timeline",
         },
     }
 

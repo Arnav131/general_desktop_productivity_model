@@ -31,7 +31,7 @@ def _classify_session_cached(sess: dict, feedback_map: dict) -> tuple[str, str, 
         act_cls = pred.activity_class
         conf = pred.activity_confidence
     except ModelUnavailableError:
-        act_cls = sess.get("app_category") or "uncertain_or_mixed"
+        act_cls = "uncertain_or_mixed"
         conf = 0.0
 
     dec = decide_productivity(
@@ -43,7 +43,12 @@ def _classify_session_cached(sess: dict, feedback_map: dict) -> tuple[str, str, 
         is_excluded=bool(sess.get("is_excluded")),
         user_override=override,
     )
-    return act_cls, dec.personal_productivity, conf
+    resolved_act = (
+        override.get("activity_label")
+        if override and override.get("activity_label")
+        else act_cls
+    )
+    return resolved_act, dec.personal_productivity, conf
 
 
 def _load_sessions_and_feedback() -> tuple[list[dict], dict[str, dict]]:
