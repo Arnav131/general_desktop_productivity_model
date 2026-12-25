@@ -1,0 +1,46 @@
+# Python & Virtual Environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+
+# Local Private Activity Data & Databases (NEVER commit to GitHub)
+data/external/*
+!data/external/.gitkeep
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/reviewed/*
+!data/reviewed/.gitkeep
+data/splits/*
+!data/splits/.gitkeep
+data/datasets/*
+!data/datasets/.gitkeep
+evaluation/golden_test.jsonl
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Local Personal Models (user-specific, never commit)
+models/personal/*
+!models/personal/.gitkeep
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

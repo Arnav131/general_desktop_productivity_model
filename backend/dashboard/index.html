@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Desktop Productivity Classifier — Dashboard</title>
+    <link rel="stylesheet" href="/dashboard/static/dashboard.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div>
+          <h1>Desktop Productivity Dashboard</h1>
+          <p class="subtitle">Local-first • SQLite + UTC storage • IST (+05:30) analytics</p>
+        </div>
+        <div class="actions">
+          <span id="modelPill" class="pill">Loading...</span>
+          <a href="/demo" class="btn btn-primary">Live Demo</a>
+          <button id="refreshBtn" class="btn btn-secondary">Refresh</button>
+          <a href="/docs" class="btn btn-link">API Docs</a>
+        </div>
+      </header>
+
+      <section class="kpi-grid">
+        <article class="card kpi"><span class="label">Active Time (Today)</span><strong id="kpiActive">0m</strong><span id="kpiPct" class="muted small">0% productive</span></article>
+        <article class="card kpi"><span class="label">Productive</span><strong id="kpiProd" class="text-good">0m</strong><span id="kpiUnprod" class="muted small">0m unproductive</span></article>
+        <article class="card kpi"><span class="label">Desktop</span><strong id="kpiDesktop">0m</strong><span id="kpiExcluded" class="muted small">0m excluded/idle</span></article>
+        <article class="card kpi"><span class="label">Browser</span><strong id="kpiBrowser">0m</strong><span id="kpiReview" class="muted small">0m needs review</span></article>
+      </section>
+
+      <section class="two-col">
+        <article class="card">
+          <div class="card-head"><h2>7-Day Active Trend</h2><span id="weeklySummary" class="muted small">—</span></div>
+          <div id="trendChart" class="trend-chart"></div>
+        </article>
+        <article class="card">
+          <div class="card-head"><h2>Activity Breakdown (Today)</h2><span id="avgConf" class="muted small">Avg conf: —</span></div>
+          <div id="categoryBars" class="bars"></div>
+        </article>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>Review Queue (Dual-Label Feedback)</h2><span id="queueCount" class="muted small">0 pending</span></div>
+        <div id="reviewQueue" class="queue-list"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>Recent Sessions Timeline</h2><span id="sessCount" class="muted small">0 total</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>App / Domain</th><th>Context Title</th><th>Category</th><th>Duration</th><th>Start (UTC)</th></tr></thead>
+            <tbody id="sessionBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <script src="/dashboard/static/dashboard.js"></script>
+  </body>
+</html>

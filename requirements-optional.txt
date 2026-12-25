@@ -1,0 +1,5 @@
+# Optional Exploration & Plotting Dependencies
+matplotlib>=3.8.0,<4.0.0
+seaborn>=0.13.0,<1.0.0
+jupyter>=1.0.0
+ipykernel>=6.29.0

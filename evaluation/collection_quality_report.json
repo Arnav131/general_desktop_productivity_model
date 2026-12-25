@@ -1,0 +1,40 @@
+{
+  "generated_at_utc": "2026-12-25T17:33:17.672405Z",
+  "validation_mode": "isolated_temp_dual_collector_smoke",
+  "checks": {
+    "duplicate_event_id_ignored": true,
+    "no_double_counting_total_active_seconds": true,
+    "brave_standalone_process_name_fixed": true,
+    "browser_enrichment_activity_source": true,
+    "email_redacted_in_page_title": true,
+    "original_prediction_preserved_on_correction": true,
+    "excluded_session_isolated_from_training_export": true,
+    "restart_durability_ok": true
+  },
+  "export_manifest_summary": {
+    "counts": {
+      "confirmed_training_rows": 2,
+      "unique_confirmed_sessions": 2,
+      "excluded_rows": 1,
+      "unreviewed_rows": 1,
+      "golden_contamination_blocked": 0
+    },
+    "duplicate_analysis_confirmed": {
+      "exact_duplicate_context_rows": 0,
+      "near_duplicate_context_rows": 0
+    },
+    "class_distribution_activity": {
+      "research_and_reading": 1,
+      "software_development": 1
+    },
+    "class_distribution_personal": {
+      "productive": 2
+    }
+  },
+  "model_integrity": {
+    "v1_sha256_before": "af3fe5864c2d9b24cce0b66dbfce658468c6ca55a793b63a6e9b7595bdad8c09",
+    "v1_sha256_after": "af3fe5864c2d9b24cce0b66dbfce658468c6ca55a793b63a6e9b7595bdad8c09",
+    "v1_sha256_unchanged": true,
+    "active_json_unchanged": true
+  }
+}

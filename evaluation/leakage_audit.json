@@ -1,0 +1,290 @@
+{
+  "generated_at_utc": "2026-12-25T17:15:36.073571Z",
+  "split_sizes": {
+    "train": 768,
+    "val": 166,
+    "test": 166,
+    "total": 1100
+  },
+  "dataset_provenance": "synthetic_bootstrap_v1",
+  "class_preservation": {
+    "train_classes": 11,
+    "val_classes": 11,
+    "test_classes": 11,
+    "all_11_present_in_all_splits": true
+  },
+  "session_overlap": {
+    "train_vs_val": {
+      "unique_in_train": 384,
+      "unique_in_eval": 83,
+      "unique_overlap": 0,
+      "eval_rows_seen_in_train_pct": 0.0
+    },
+    "train_vs_test": {
+      "unique_in_train": 384,
+      "unique_in_eval": 83,
+      "unique_overlap": 0,
+      "eval_rows_seen_in_train_pct": 0.0
+    },
+    "val_vs_test": {
+      "unique_in_train": 83,
+      "unique_in_eval": 83,
+      "unique_overlap": 0,
+      "eval_rows_seen_in_train_pct": 0.0
+    }
+  },
+  "exact_window_title_overlap": {
+    "train_vs_val": {
+      "unique_in_train": 274,
+      "unique_in_eval": 93,
+      "unique_overlap": 68,
+      "eval_rows_seen_in_train_pct": 80.72
+    },
+    "train_vs_test": {
+      "unique_in_train": 274,
+      "unique_in_eval": 96,
+      "unique_overlap": 63,
+      "eval_rows_seen_in_train_pct": 74.1
+    },
+    "val_vs_test": {
+      "unique_in_train": 93,
+      "unique_in_eval": 96,
+      "unique_overlap": 36,
+      "eval_rows_seen_in_train_pct": 52.41
+    }
+  },
+  "near_duplicate_title_signature_overlap": {
+    "train_vs_val": {
+      "unique_in_train": 221,
+      "unique_in_eval": 92,
+      "unique_overlap": 74,
+      "eval_rows_seen_in_train_pct": 84.94
+    },
+    "train_vs_test": {
+      "unique_in_train": 221,
+      "unique_in_eval": 96,
+      "unique_overlap": 74,
+      "eval_rows_seen_in_train_pct": 80.72
+    },
+    "val_vs_test": {
+      "unique_in_train": 92,
+      "unique_in_eval": 96,
+      "unique_overlap": 40,
+      "eval_rows_seen_in_train_pct": 54.82
+    }
+  },
+  "app_name_overlap": {
+    "train_vs_val": {
+      "unique_in_train": 22,
+      "unique_in_eval": 21,
+      "unique_overlap": 21,
+      "eval_rows_seen_in_train_pct": 100.0
+    },
+    "train_vs_test": {
+      "unique_in_train": 22,
+      "unique_in_eval": 21,
+      "unique_overlap": 21,
+      "eval_rows_seen_in_train_pct": 100.0
+    },
+    "val_vs_test": {
+      "unique_in_train": 21,
+      "unique_in_eval": 21,
+      "unique_overlap": 20,
+      "eval_rows_seen_in_train_pct": 97.59
+    }
+  },
+  "process_name_overlap": {
+    "train_vs_val": {
+      "unique_in_train": 21,
+      "unique_in_eval": 20,
+      "unique_overlap": 20,
+      "eval_rows_seen_in_train_pct": 98.19
+    },
+    "train_vs_test": {
+      "unique_in_train": 21,
+      "unique_in_eval": 20,
+      "unique_overlap": 20,
+      "eval_rows_seen_in_train_pct": 95.78
+    },
+    "val_vs_test": {
+      "unique_in_train": 20,
+      "unique_in_eval": 20,
+      "unique_overlap": 19,
+      "eval_rows_seen_in_train_pct": 93.37
+    }
+  },
+  "domain_overlap": {
+    "train_vs_val": {
+      "unique_in_train": 32,
+      "unique_in_eval": 31,
+      "unique_overlap": 31,
+      "eval_rows_seen_in_train_pct": 53.61
+    },
+    "train_vs_test": {
+      "unique_in_train": 32,
+      "unique_in_eval": 29,
+      "unique_overlap": 29,
+      "eval_rows_seen_in_train_pct": 51.2
+    },
+    "val_vs_test": {
+      "unique_in_train": 31,
+      "unique_in_eval": 29,
+      "unique_overlap": 28,
+      "eval_rows_seen_in_train_pct": 49.4
+    }
+  },
+  "url_path_overlap": {
+    "train_vs_val": {
+      "unique_in_train": 125,
+      "unique_in_eval": 52,
+      "unique_overlap": 39,
+      "eval_rows_seen_in_train_pct": 45.78
+    },
+    "train_vs_test": {
+      "unique_in_train": 125,
+      "unique_in_eval": 52,
+      "unique_overlap": 36,
+      "eval_rows_seen_in_train_pct": 41.57
+    },
+    "val_vs_test": {
+      "unique_in_train": 52,
+      "unique_in_eval": 52,
+      "unique_overlap": 22,
+      "eval_rows_seen_in_train_pct": 32.53
+    }
+  },
+  "structured_feature_label_purity": {
+    "process_name": {
+      "unique_values": 22,
+      "values_mapping_to_single_class": 13,
+      "pct_values_single_class": 0.5909,
+      "weighted_purity": 0.4418,
+      "target_entropy_bits": 3.4594,
+      "conditional_entropy_bits": 1.9031,
+      "normalized_info_gain": 0.4499
+    },
+    "app_name": {
+      "unique_values": 22,
+      "values_mapping_to_single_class": 13,
+      "pct_values_single_class": 0.5909,
+      "weighted_purity": 0.4418,
+      "target_entropy_bits": 3.4594,
+      "conditional_entropy_bits": 1.9031,
+      "normalized_info_gain": 0.4499
+    },
+    "app_category": {
+      "unique_values": 15,
+      "values_mapping_to_single_class": 8,
+      "pct_values_single_class": 0.5333,
+      "weighted_purity": 0.4318,
+      "target_entropy_bits": 3.4594,
+      "conditional_entropy_bits": 2.0146,
+      "normalized_info_gain": 0.4176
+    },
+    "domain": {
+      "unique_values": 33,
+      "values_mapping_to_single_class": 28,
+      "pct_values_single_class": 0.8485,
+      "weighted_purity": 0.5545,
+      "target_entropy_bits": 3.4594,
+      "conditional_entropy_bits": 1.5387,
+      "normalized_info_gain": 0.5552
+    },
+    "domain_category": {
+      "unique_values": 16,
+      "values_mapping_to_single_class": 11,
+      "pct_values_single_class": 0.6875,
+      "weighted_purity": 0.5364,
+      "target_entropy_bits": 3.4594,
+      "conditional_entropy_bits": 1.5957,
+      "normalized_info_gain": 0.5387
+    },
+    "url_path": {
+      "unique_values": 155,
+      "values_mapping_to_single_class": 152,
+      "pct_values_single_class": 0.9806,
+      "weighted_purity": 0.59,
+      "target_entropy_bits": 3.4594,
+      "conditional_entropy_bits": 1.4612,
+      "normalized_info_gain": 0.5776
+    },
+    "prev_app_category": {
+      "unique_values": 7,
+      "values_mapping_to_single_class": 0,
+      "pct_values_single_class": 0.0,
+      "weighted_purity": 0.1355,
+      "target_entropy_bits": 3.4594,
+      "conditional_entropy_bits": 3.4111,
+      "normalized_info_gain": 0.014
+    },
+    "duration_seconds": {
+      "unique_values": 8,
+      "values_mapping_to_single_class": 0,
+      "pct_values_single_class": 0.0,
+      "weighted_purity": 0.1282,
+      "target_entropy_bits": 3.4594,
+      "conditional_entropy_bits": 3.4163,
+      "normalized_info_gain": 0.0125
+    },
+    "hour_utc": {
+      "unique_values": 24,
+      "values_mapping_to_single_class": 0,
+      "pct_values_single_class": 0.0,
+      "weighted_purity": 0.1409,
+      "target_entropy_bits": 3.4594,
+      "conditional_entropy_bits": 3.3844,
+      "normalized_info_gain": 0.0217
+    }
+  },
+  "unseen_app_domain_exclusivity": {
+    "holdout_apps": [
+      "Cursor.exe",
+      "Obsidian.exe",
+      "brave.exe"
+    ],
+    "holdout_domains_total": 15,
+    "holdout_domains_unseen_in_train": [
+      "chatgpt.com",
+      "facebook.com",
+      "fastapi.tiangolo.com",
+      "flipkart.com",
+      "kaggle.com",
+      "linkedin.com",
+      "medium.com",
+      "music.youtube.com",
+      "perplexity.ai",
+      "primevideo.com",
+      "scholar.google.com",
+      "scikit-learn.org",
+      "x.com"
+    ],
+    "holdout_domains_seen_in_train": [
+      "github.com",
+      "reddit.com"
+    ],
+    "holdout_domain_categories_unseen_in_train": [
+      "professional_social"
+    ]
+  },
+  "test_set_usage_in_train_py": {
+    "selected_by_val_only": true,
+    "test_references_in_train_py": [
+      {
+        "line": 253,
+        "code": "test_df = pd.read_parquet(SPLITS_DIR / \"bootstrap_test.parquet\")"
+      },
+      {
+        "line": 262,
+        "code": "X_te = build_feature_dataframe(test_df)"
+      },
+      {
+        "line": 263,
+        "code": "y_te = test_df[\"activity_class_id\"].to_numpy(dtype=int)"
+      },
+      {
+        "line": 280,
+        "code": "test_metrics = compute_metrics(y_te, winner_pipe.predict(X_te), winner_pipe.predict_proba(X_te))"
+      }
+    ]
+  }
+}

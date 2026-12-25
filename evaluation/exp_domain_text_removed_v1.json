@@ -1,0 +1,3143 @@
+{
+  "experiment_id": "exp_domain_text_removed_v1",
+  "generated_at_utc": "2026-12-25T17:19:35.497590Z",
+  "promoted_or_deployed": false,
+  "model_saved": false,
+  "objective": "Remove ONLY raw `domain` text token (`domain: <domain>`) from TF-IDF text document while retaining `domain_category`, `url_path`, `window_title`, `page_title`, and all other features unchanged.",
+  "important_clarification_vs_phase_d_audit": "In scripts/run_generalization_audit.py (Phase D), `ablate_remove_domain_text` toggled `use_domain=False` which removed BOTH `domain:` AND `path:` (`url_path`) from text, and ordered text segments as `window, page, domain, path`. This experiment strictly follows backend/ml/features.py (`window, domain, page, path`) and removes ONLY the raw `domain:` segment, keeping `url_path` (`path:`) intact.",
+  "configuration": {
+    "dataset_provenance": "synthetic_bootstrap_v1",
+    "splits": {
+      "train": "data/splits/bootstrap_train.parquet",
+      "validation": "data/splits/bootstrap_val.parquet",
+      "session_grouped_test": "data/splits/bootstrap_test.parquet",
+      "unseen_app_holdout_apps": [
+        "Cursor.exe",
+        "Obsidian.exe",
+        "brave.exe"
+      ]
+    },
+    "classifier": "LogisticRegression",
+    "hyperparameters": {
+      "C": 3.0,
+      "class_weight": "balanced",
+      "max_iter": 1000,
+      "random_state": 42
+    },
+    "tfidf": {
+      "text_mode": "word_char",
+      "word_ngrams": [
+        1,
+        2
+      ],
+      "char_ngrams": [
+        3,
+        4
+      ],
+      "min_df": 2,
+      "max_df": 0.95,
+      "sublinear_tf": true,
+      "lowercase": true
+    },
+    "categorical_features": [
+      "app_category",
+      "domain_category",
+      "prev_app_category"
+    ],
+    "numeric_features": [
+      "duration_log",
+      "hour_sin",
+      "hour_cos"
+    ],
+    "forbidden_columns_excluded": [
+      "activity_class_id",
+      "activity_label",
+      "label_status",
+      "notes",
+      "personal_productivity",
+      "reviewed_at",
+      "sample_id",
+      "session_id",
+      "source",
+      "timestamp"
+    ],
+    "confidence_threshold": 0.6,
+    "random_state": 42
+  },
+  "feature_diff_verification": [
+    {
+      "split": "train",
+      "rows": 768,
+      "columns_identical": true,
+      "structured_columns_bit_identical": [
+        "app_category",
+        "domain_category",
+        "prev_app_category",
+        "duration_log",
+        "hour_sin",
+        "hour_cos"
+      ],
+      "domain_category_present": true,
+      "domain_category_unique_values": [
+        "ai_assistant",
+        "coding_practice",
+        "development_platform",
+        "document_editor",
+        "forum_social",
+        "ml_platform",
+        "none",
+        "other_domain",
+        "professional_social",
+        "reference_knowledge",
+        "research_papers",
+        "shopping_platform",
+        "social_platform",
+        "streaming_platform",
+        "technical_community",
+        "technical_documentation"
+      ],
+      "rows_with_nonempty_domain": 407,
+      "rows_with_nonempty_url_path_retained": 407,
+      "rows_where_text_changed": 768,
+      "only_raw_domain_segment_removed": true
+    },
+    {
+      "split": "val",
+      "rows": 166,
+      "columns_identical": true,
+      "structured_columns_bit_identical": [
+        "app_category",
+        "domain_category",
+        "prev_app_category",
+        "duration_log",
+        "hour_sin",
+        "hour_cos"
+      ],
+      "domain_category_present": true,
+      "domain_category_unique_values": [
+        "ai_assistant",
+        "coding_practice",
+        "development_platform",
+        "document_editor",
+        "forum_social",
+        "ml_platform",
+        "none",
+        "other_domain",
+        "professional_social",
+        "reference_knowledge",
+        "research_papers",
+        "shopping_platform",
+        "social_platform",
+        "streaming_platform",
+        "technical_community",
+        "technical_documentation"
+      ],
+      "rows_with_nonempty_domain": 89,
+      "rows_with_nonempty_url_path_retained": 89,
+      "rows_where_text_changed": 166,
+      "only_raw_domain_segment_removed": true
+    },
+    {
+      "split": "session_grouped_test",
+      "rows": 166,
+      "columns_identical": true,
+      "structured_columns_bit_identical": [
+        "app_category",
+        "domain_category",
+        "prev_app_category",
+        "duration_log",
+        "hour_sin",
+        "hour_cos"
+      ],
+      "domain_category_present": true,
+      "domain_category_unique_values": [
+        "ai_assistant",
+        "development_platform",
+        "document_editor",
+        "forum_social",
+        "ml_platform",
+        "none",
+        "other_domain",
+        "professional_social",
+        "reference_knowledge",
+        "research_papers",
+        "shopping_platform",
+        "social_platform",
+        "streaming_platform",
+        "technical_community",
+        "technical_documentation"
+      ],
+      "rows_with_nonempty_domain": 85,
+      "rows_with_nonempty_url_path_retained": 85,
+      "rows_where_text_changed": 166,
+      "only_raw_domain_segment_removed": true
+    },
+    {
+      "split": "unseen_app_train",
+      "rows": 789,
+      "columns_identical": true,
+      "structured_columns_bit_identical": [
+        "app_category",
+        "domain_category",
+        "prev_app_category",
+        "duration_log",
+        "hour_sin",
+        "hour_cos"
+      ],
+      "domain_category_present": true,
+      "domain_category_unique_values": [
+        "ai_assistant",
+        "coding_practice",
+        "development_platform",
+        "document_editor",
+        "forum_social",
+        "ml_platform",
+        "none",
+        "other_domain",
+        "reference_knowledge",
+        "research_papers",
+        "shopping_platform",
+        "social_platform",
+        "streaming_platform",
+        "technical_community",
+        "technical_documentation"
+      ],
+      "rows_with_nonempty_domain": 306,
+      "rows_with_nonempty_url_path_retained": 306,
+      "rows_where_text_changed": 789,
+      "only_raw_domain_segment_removed": true
+    },
+    {
+      "split": "unseen_app_holdout",
+      "rows": 311,
+      "columns_identical": true,
+      "structured_columns_bit_identical": [
+        "app_category",
+        "domain_category",
+        "prev_app_category",
+        "duration_log",
+        "hour_sin",
+        "hour_cos"
+      ],
+      "domain_category_present": true,
+      "domain_category_unique_values": [
+        "ai_assistant",
+        "development_platform",
+        "forum_social",
+        "ml_platform",
+        "none",
+        "other_domain",
+        "professional_social",
+        "research_papers",
+        "shopping_platform",
+        "social_platform",
+        "streaming_platform",
+        "technical_documentation"
+      ],
+      "rows_with_nonempty_domain": 275,
+      "rows_with_nonempty_url_path_retained": 275,
+      "rows_where_text_changed": 311,
+      "only_raw_domain_segment_removed": true
+    }
+  ],
+  "integrity_verification": {
+    "v1_pipeline_path": "D:\\ML_PROJECTS\\end_to_end_ml_project\\general_desktop_productivity_model\\models\\general\\desktop_general_v1\\pipeline.joblib",
+    "v1_sha256_before": "af3fe5864c2d9b24cce0b66dbfce658468c6ca55a793b63a6e9b7595bdad8c09",
+    "v1_sha256_after": "af3fe5864c2d9b24cce0b66dbfce658468c6ca55a793b63a6e9b7595bdad8c09",
+    "v1_sha256_unchanged": true,
+    "active_json_unchanged": true
+  },
+  "historical_phase_d_reference": {
+    "note": "Read-only reference from evaluation/feature_ablation.json (where `ablate_remove_domain_text` removed BOTH domain AND url_path).",
+    "exp3_text_plus_structured": {
+      "experiment": "exp3_text_plus_structured",
+      "description": "Full desktop_general_v1 baseline (text + structured, no raw app tokens)",
+      "val_macro_f1": 1.0,
+      "val_weighted_f1": 1.0,
+      "val_accuracy": 1.0,
+      "val_log_loss": 0.0569,
+      "val_brier_score": 0.0065,
+      "val_ece": 0.0538,
+      "val_review_rate": 0.0,
+      "unseen_app_accuracy": 0.7138,
+      "unseen_app_weighted_f1": 0.6666,
+      "unseen_app_log_loss": 1.2945,
+      "unseen_app_brier_score": 0.509,
+      "unseen_app_ece": 0.2324,
+      "unseen_app_review_rate": 0.3666
+    },
+    "ablate_remove_domain_and_path_text": {
+      "experiment": "ablate_remove_domain_text",
+      "description": "Exp3 minus domain/url_path text",
+      "val_macro_f1": 1.0,
+      "val_weighted_f1": 1.0,
+      "val_accuracy": 1.0,
+      "val_log_loss": 0.0569,
+      "val_brier_score": 0.0064,
+      "val_ece": 0.0538,
+      "val_review_rate": 0.0,
+      "unseen_app_accuracy": 0.7074,
+      "unseen_app_weighted_f1": 0.6625,
+      "unseen_app_log_loss": 1.2349,
+      "unseen_app_brier_score": 0.4824,
+      "unseen_app_ece": 0.1306,
+      "unseen_app_review_rate": 0.4244
+    }
+  },
+  "splits": {
+    "validation": {
+      "train_rows": 768,
+      "eval_rows": 166,
+      "baseline_exp3_exact_v1": {
+        "metrics": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "weighted_f1": 1.0,
+          "per_class": {
+            "software_development": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 17
+            },
+            "technical_learning": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 14
+            },
+            "academic_study": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10
+            },
+            "research_and_reading": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 14
+            },
+            "writing_and_planning": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 13
+            },
+            "communication": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 21
+            },
+            "entertainment": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 18
+            },
+            "social_media": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 18
+            },
+            "shopping_and_browsing": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 17
+            },
+            "system_and_idle": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 12
+            },
+            "uncertain_or_mixed": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 12
+            }
+          },
+          "confusion_matrix": [
+            [
+              17,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              14,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              10,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              14,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              13,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              21,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              18,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              18,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              17,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              12
+            ]
+          ],
+          "labels": [
+            "software_development",
+            "technical_learning",
+            "academic_study",
+            "research_and_reading",
+            "writing_and_planning",
+            "communication",
+            "entertainment",
+            "social_media",
+            "shopping_and_browsing",
+            "system_and_idle",
+            "uncertain_or_mixed"
+          ],
+          "log_loss": 0.0569,
+          "brier_score": 0.0065,
+          "ece": 0.0538,
+          "review_rate": 0.0,
+          "high_conf_accuracy": 1.0
+        },
+        "diagnostics": {
+          "total_rows": 166,
+          "total_errors": 0,
+          "high_conf_count": 166,
+          "high_conf_correct": 166,
+          "high_conf_incorrect": 0,
+          "low_conf_incorrect_caught": 0,
+          "high_conf_incorrect_rate_of_all_rows": 0.0,
+          "high_conf_incorrect_rate_of_errors": 0.0,
+          "mean_confidence_on_correct": 0.9462,
+          "mean_confidence_on_errors": null,
+          "by_app": {
+            "Acrobat.exe": {
+              "total": 4,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Antigravity.exe": {
+              "total": 4,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Code.exe": {
+              "total": 8,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Cursor.exe": {
+              "total": 3,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Discord.exe": {
+              "total": 6,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "LockApp.exe": {
+              "total": 4,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Notion.exe": {
+              "total": 9,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Obsidian.exe": {
+              "total": 4,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "SumatraPDF.exe": {
+              "total": 3,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Unknown": {
+              "total": 3,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "WINWORD.EXE": {
+              "total": 1,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "WhatsApp.exe": {
+              "total": 6,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "WindowsTerminal.exe": {
+              "total": 1,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "brave.exe": {
+              "total": 45,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "chrome.exe": {
+              "total": 44,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "notepad.exe": {
+              "total": 6,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "settings.exe": {
+              "total": 2,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "slack.exe": {
+              "total": 3,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "steam.exe": {
+              "total": 4,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "teams.exe": {
+              "total": 3,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "valorant.exe": {
+              "total": 3,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            }
+          },
+          "top_high_conf_error_pairs": {},
+          "calibration_bins": [
+            {
+              "bin": "0.6-0.7",
+              "count": 1,
+              "mean_confidence": 0.6051,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.3949
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 4,
+              "mean_confidence": 0.7307,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.2693
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 8,
+              "mean_confidence": 0.8748,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.1252
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 153,
+              "mean_confidence": 0.9578,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.0422
+            }
+          ]
+        },
+        "fitted_feature_metadata": {
+          "categorical_features_in": [
+            "app_category",
+            "domain_category",
+            "prev_app_category"
+          ],
+          "domain_category_n_categories": 16,
+          "numeric_features_in": [
+            "duration_log",
+            "hour_sin",
+            "hour_cos"
+          ],
+          "tfidf_word_vocab_size": 927,
+          "tfidf_char_vocab_size": 2750,
+          "total_matrix_features": 3718
+        }
+      },
+      "experiment_domain_text_removed_v1": {
+        "metrics": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "weighted_f1": 1.0,
+          "per_class": {
+            "software_development": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 17
+            },
+            "technical_learning": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 14
+            },
+            "academic_study": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 10
+            },
+            "research_and_reading": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 14
+            },
+            "writing_and_planning": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 13
+            },
+            "communication": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 21
+            },
+            "entertainment": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 18
+            },
+            "social_media": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 18
+            },
+            "shopping_and_browsing": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 17
+            },
+            "system_and_idle": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 12
+            },
+            "uncertain_or_mixed": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 12
+            }
+          },
+          "confusion_matrix": [
+            [
+              17,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              14,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              10,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              14,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              13,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              21,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              18,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              18,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              17,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              12
+            ]
+          ],
+          "labels": [
+            "software_development",
+            "technical_learning",
+            "academic_study",
+            "research_and_reading",
+            "writing_and_planning",
+            "communication",
+            "entertainment",
+            "social_media",
+            "shopping_and_browsing",
+            "system_and_idle",
+            "uncertain_or_mixed"
+          ],
+          "log_loss": 0.0567,
+          "brier_score": 0.0064,
+          "ece": 0.0536,
+          "review_rate": 0.0,
+          "high_conf_accuracy": 1.0
+        },
+        "diagnostics": {
+          "total_rows": 166,
+          "total_errors": 0,
+          "high_conf_count": 166,
+          "high_conf_correct": 166,
+          "high_conf_incorrect": 0,
+          "low_conf_incorrect_caught": 0,
+          "high_conf_incorrect_rate_of_all_rows": 0.0,
+          "high_conf_incorrect_rate_of_errors": 0.0,
+          "mean_confidence_on_correct": 0.9464,
+          "mean_confidence_on_errors": null,
+          "by_app": {
+            "Acrobat.exe": {
+              "total": 4,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Antigravity.exe": {
+              "total": 4,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Code.exe": {
+              "total": 8,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Cursor.exe": {
+              "total": 3,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Discord.exe": {
+              "total": 6,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "LockApp.exe": {
+              "total": 4,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Notion.exe": {
+              "total": 9,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Obsidian.exe": {
+              "total": 4,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "SumatraPDF.exe": {
+              "total": 3,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Unknown": {
+              "total": 3,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "WINWORD.EXE": {
+              "total": 1,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "WhatsApp.exe": {
+              "total": 6,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "WindowsTerminal.exe": {
+              "total": 1,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "brave.exe": {
+              "total": 45,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "chrome.exe": {
+              "total": 44,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "notepad.exe": {
+              "total": 6,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "settings.exe": {
+              "total": 2,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "slack.exe": {
+              "total": 3,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "steam.exe": {
+              "total": 4,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "teams.exe": {
+              "total": 3,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "valorant.exe": {
+              "total": 3,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            }
+          },
+          "top_high_conf_error_pairs": {},
+          "calibration_bins": [
+            {
+              "bin": "0.6-0.7",
+              "count": 1,
+              "mean_confidence": 0.6066,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.3934
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 4,
+              "mean_confidence": 0.7328,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.2672
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 8,
+              "mean_confidence": 0.875,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.125
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 153,
+              "mean_confidence": 0.9579,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.0421
+            }
+          ]
+        },
+        "fitted_feature_metadata": {
+          "categorical_features_in": [
+            "app_category",
+            "domain_category",
+            "prev_app_category"
+          ],
+          "domain_category_n_categories": 16,
+          "numeric_features_in": [
+            "duration_log",
+            "hour_sin",
+            "hour_cos"
+          ],
+          "tfidf_word_vocab_size": 848,
+          "tfidf_char_vocab_size": 2584,
+          "total_matrix_features": 3473
+        }
+      },
+      "comparison": {
+        "metric_deltas_exp_minus_base": {
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "weighted_f1": 0.0,
+          "log_loss": -0.0002,
+          "brier_score": -0.0001,
+          "ece": -0.0002,
+          "review_rate": 0.0,
+          "high_conf_accuracy": 0.0,
+          "total_errors": 0,
+          "high_conf_incorrect": 0,
+          "low_conf_incorrect_caught": 0
+        },
+        "per_class_comparison": {
+          "software_development": {
+            "support": 17,
+            "baseline_f1": 1.0,
+            "experiment_f1": 1.0,
+            "delta_f1": 0.0,
+            "baseline_precision": 1.0,
+            "experiment_precision": 1.0,
+            "baseline_recall": 1.0,
+            "experiment_recall": 1.0
+          },
+          "technical_learning": {
+            "support": 14,
+            "baseline_f1": 1.0,
+            "experiment_f1": 1.0,
+            "delta_f1": 0.0,
+            "baseline_precision": 1.0,
+            "experiment_precision": 1.0,
+            "baseline_recall": 1.0,
+            "experiment_recall": 1.0
+          },
+          "academic_study": {
+            "support": 10,
+            "baseline_f1": 1.0,
+            "experiment_f1": 1.0,
+            "delta_f1": 0.0,
+            "baseline_precision": 1.0,
+            "experiment_precision": 1.0,
+            "baseline_recall": 1.0,
+            "experiment_recall": 1.0
+          },
+          "research_and_reading": {
+            "support": 14,
+            "baseline_f1": 1.0,
+            "experiment_f1": 1.0,
+            "delta_f1": 0.0,
+            "baseline_precision": 1.0,
+            "experiment_precision": 1.0,
+            "baseline_recall": 1.0,
+            "experiment_recall": 1.0
+          },
+          "writing_and_planning": {
+            "support": 13,
+            "baseline_f1": 1.0,
+            "experiment_f1": 1.0,
+            "delta_f1": 0.0,
+            "baseline_precision": 1.0,
+            "experiment_precision": 1.0,
+            "baseline_recall": 1.0,
+            "experiment_recall": 1.0
+          },
+          "communication": {
+            "support": 21,
+            "baseline_f1": 1.0,
+            "experiment_f1": 1.0,
+            "delta_f1": 0.0,
+            "baseline_precision": 1.0,
+            "experiment_precision": 1.0,
+            "baseline_recall": 1.0,
+            "experiment_recall": 1.0
+          },
+          "entertainment": {
+            "support": 18,
+            "baseline_f1": 1.0,
+            "experiment_f1": 1.0,
+            "delta_f1": 0.0,
+            "baseline_precision": 1.0,
+            "experiment_precision": 1.0,
+            "baseline_recall": 1.0,
+            "experiment_recall": 1.0
+          },
+          "social_media": {
+            "support": 18,
+            "baseline_f1": 1.0,
+            "experiment_f1": 1.0,
+            "delta_f1": 0.0,
+            "baseline_precision": 1.0,
+            "experiment_precision": 1.0,
+            "baseline_recall": 1.0,
+            "experiment_recall": 1.0
+          },
+          "shopping_and_browsing": {
+            "support": 17,
+            "baseline_f1": 1.0,
+            "experiment_f1": 1.0,
+            "delta_f1": 0.0,
+            "baseline_precision": 1.0,
+            "experiment_precision": 1.0,
+            "baseline_recall": 1.0,
+            "experiment_recall": 1.0
+          },
+          "system_and_idle": {
+            "support": 12,
+            "baseline_f1": 1.0,
+            "experiment_f1": 1.0,
+            "delta_f1": 0.0,
+            "baseline_precision": 1.0,
+            "experiment_precision": 1.0,
+            "baseline_recall": 1.0,
+            "experiment_recall": 1.0
+          },
+          "uncertain_or_mixed": {
+            "support": 12,
+            "baseline_f1": 1.0,
+            "experiment_f1": 1.0,
+            "delta_f1": 0.0,
+            "baseline_precision": 1.0,
+            "experiment_precision": 1.0,
+            "baseline_recall": 1.0,
+            "experiment_recall": 1.0
+          }
+        }
+      },
+      "row_level_flips": {
+        "fixed_count": 0,
+        "regressed_count": 0,
+        "net_accuracy_gain_rows": 0,
+        "fixed_samples": [],
+        "regressed_samples": []
+      }
+    },
+    "session_grouped_test": {
+      "train_rows": 768,
+      "eval_rows": 166,
+      "baseline_exp3_exact_v1": {
+        "metrics": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "weighted_f1": 1.0,
+          "per_class": {
+            "software_development": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 16
+            },
+            "technical_learning": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 14
+            },
+            "academic_study": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 18
+            },
+            "research_and_reading": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 19
+            },
+            "writing_and_planning": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15
+            },
+            "communication": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 11
+            },
+            "entertainment": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 13
+            },
+            "social_media": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 11
+            },
+            "shopping_and_browsing": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 19
+            },
+            "system_and_idle": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15
+            },
+            "uncertain_or_mixed": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15
+            }
+          },
+          "confusion_matrix": [
+            [
+              16,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              14,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              18,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              19,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              15,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              11,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              13,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              11,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              19,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              15,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              15
+            ]
+          ],
+          "labels": [
+            "software_development",
+            "technical_learning",
+            "academic_study",
+            "research_and_reading",
+            "writing_and_planning",
+            "communication",
+            "entertainment",
+            "social_media",
+            "shopping_and_browsing",
+            "system_and_idle",
+            "uncertain_or_mixed"
+          ],
+          "log_loss": 0.0645,
+          "brier_score": 0.008,
+          "ece": 0.0607,
+          "review_rate": 0.0,
+          "high_conf_accuracy": 1.0
+        },
+        "diagnostics": {
+          "total_rows": 166,
+          "total_errors": 0,
+          "high_conf_count": 166,
+          "high_conf_correct": 166,
+          "high_conf_incorrect": 0,
+          "low_conf_incorrect_caught": 0,
+          "high_conf_incorrect_rate_of_all_rows": 0.0,
+          "high_conf_incorrect_rate_of_errors": 0.0,
+          "mean_confidence_on_correct": 0.9393,
+          "mean_confidence_on_errors": null,
+          "by_app": {
+            "Acrobat.exe": {
+              "total": 3,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Antigravity.exe": {
+              "total": 1,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Code.exe": {
+              "total": 15,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Cursor.exe": {
+              "total": 3,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Discord.exe": {
+              "total": 7,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Notion.exe": {
+              "total": 6,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Obsidian.exe": {
+              "total": 4,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "SumatraPDF.exe": {
+              "total": 6,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Unknown": {
+              "total": 7,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "WINWORD.EXE": {
+              "total": 4,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "WhatsApp.exe": {
+              "total": 1,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "WindowsTerminal.exe": {
+              "total": 3,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "brave.exe": {
+              "total": 36,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "chrome.exe": {
+              "total": 49,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "explorer.exe": {
+              "total": 4,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "notepad.exe": {
+              "total": 6,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "settings.exe": {
+              "total": 2,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "slack.exe": {
+              "total": 2,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "steam.exe": {
+              "total": 4,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "teams.exe": {
+              "total": 2,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "valorant.exe": {
+              "total": 1,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            }
+          },
+          "top_high_conf_error_pairs": {},
+          "calibration_bins": [
+            {
+              "bin": "0.6-0.7",
+              "count": 1,
+              "mean_confidence": 0.6661,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.3339
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 7,
+              "mean_confidence": 0.7461,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.2539
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 7,
+              "mean_confidence": 0.8581,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.1419
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 151,
+              "mean_confidence": 0.9538,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.0462
+            }
+          ]
+        },
+        "fitted_feature_metadata": {
+          "categorical_features_in": [
+            "app_category",
+            "domain_category",
+            "prev_app_category"
+          ],
+          "domain_category_n_categories": 16,
+          "numeric_features_in": [
+            "duration_log",
+            "hour_sin",
+            "hour_cos"
+          ],
+          "tfidf_word_vocab_size": 927,
+          "tfidf_char_vocab_size": 2750,
+          "total_matrix_features": 3718
+        }
+      },
+      "experiment_domain_text_removed_v1": {
+        "metrics": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "weighted_f1": 1.0,
+          "per_class": {
+            "software_development": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 16
+            },
+            "technical_learning": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 14
+            },
+            "academic_study": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 18
+            },
+            "research_and_reading": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 19
+            },
+            "writing_and_planning": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15
+            },
+            "communication": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 11
+            },
+            "entertainment": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 13
+            },
+            "social_media": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 11
+            },
+            "shopping_and_browsing": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 19
+            },
+            "system_and_idle": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15
+            },
+            "uncertain_or_mixed": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 15
+            }
+          },
+          "confusion_matrix": [
+            [
+              16,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              14,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              18,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              19,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              15,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              11,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              13,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              11,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              19,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              15,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              15
+            ]
+          ],
+          "labels": [
+            "software_development",
+            "technical_learning",
+            "academic_study",
+            "research_and_reading",
+            "writing_and_planning",
+            "communication",
+            "entertainment",
+            "social_media",
+            "shopping_and_browsing",
+            "system_and_idle",
+            "uncertain_or_mixed"
+          ],
+          "log_loss": 0.0642,
+          "brier_score": 0.0079,
+          "ece": 0.0605,
+          "review_rate": 0.0,
+          "high_conf_accuracy": 1.0
+        },
+        "diagnostics": {
+          "total_rows": 166,
+          "total_errors": 0,
+          "high_conf_count": 166,
+          "high_conf_correct": 166,
+          "high_conf_incorrect": 0,
+          "low_conf_incorrect_caught": 0,
+          "high_conf_incorrect_rate_of_all_rows": 0.0,
+          "high_conf_incorrect_rate_of_errors": 0.0,
+          "mean_confidence_on_correct": 0.9395,
+          "mean_confidence_on_errors": null,
+          "by_app": {
+            "Acrobat.exe": {
+              "total": 3,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Antigravity.exe": {
+              "total": 1,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Code.exe": {
+              "total": 15,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Cursor.exe": {
+              "total": 3,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Discord.exe": {
+              "total": 7,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Notion.exe": {
+              "total": 6,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Obsidian.exe": {
+              "total": 4,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "SumatraPDF.exe": {
+              "total": 6,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Unknown": {
+              "total": 7,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "WINWORD.EXE": {
+              "total": 4,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "WhatsApp.exe": {
+              "total": 1,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "WindowsTerminal.exe": {
+              "total": 3,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "brave.exe": {
+              "total": 36,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "chrome.exe": {
+              "total": 49,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "explorer.exe": {
+              "total": 4,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "notepad.exe": {
+              "total": 6,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "settings.exe": {
+              "total": 2,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "slack.exe": {
+              "total": 2,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "steam.exe": {
+              "total": 4,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "teams.exe": {
+              "total": 2,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "valorant.exe": {
+              "total": 1,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            }
+          },
+          "top_high_conf_error_pairs": {},
+          "calibration_bins": [
+            {
+              "bin": "0.6-0.7",
+              "count": 1,
+              "mean_confidence": 0.6618,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.3382
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 6,
+              "mean_confidence": 0.741,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.259
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 8,
+              "mean_confidence": 0.8509,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.1491
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 151,
+              "mean_confidence": 0.954,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.046
+            }
+          ]
+        },
+        "fitted_feature_metadata": {
+          "categorical_features_in": [
+            "app_category",
+            "domain_category",
+            "prev_app_category"
+          ],
+          "domain_category_n_categories": 16,
+          "numeric_features_in": [
+            "duration_log",
+            "hour_sin",
+            "hour_cos"
+          ],
+          "tfidf_word_vocab_size": 848,
+          "tfidf_char_vocab_size": 2584,
+          "total_matrix_features": 3473
+        }
+      },
+      "comparison": {
+        "metric_deltas_exp_minus_base": {
+          "accuracy": 0.0,
+          "macro_f1": 0.0,
+          "weighted_f1": 0.0,
+          "log_loss": -0.0003,
+          "brier_score": -0.0001,
+          "ece": -0.0002,
+          "review_rate": 0.0,
+          "high_conf_accuracy": 0.0,
+          "total_errors": 0,
+          "high_conf_incorrect": 0,
+          "low_conf_incorrect_caught": 0
+        },
+        "per_class_comparison": {
+          "software_development": {
+            "support": 16,
+            "baseline_f1": 1.0,
+            "experiment_f1": 1.0,
+            "delta_f1": 0.0,
+            "baseline_precision": 1.0,
+            "experiment_precision": 1.0,
+            "baseline_recall": 1.0,
+            "experiment_recall": 1.0
+          },
+          "technical_learning": {
+            "support": 14,
+            "baseline_f1": 1.0,
+            "experiment_f1": 1.0,
+            "delta_f1": 0.0,
+            "baseline_precision": 1.0,
+            "experiment_precision": 1.0,
+            "baseline_recall": 1.0,
+            "experiment_recall": 1.0
+          },
+          "academic_study": {
+            "support": 18,
+            "baseline_f1": 1.0,
+            "experiment_f1": 1.0,
+            "delta_f1": 0.0,
+            "baseline_precision": 1.0,
+            "experiment_precision": 1.0,
+            "baseline_recall": 1.0,
+            "experiment_recall": 1.0
+          },
+          "research_and_reading": {
+            "support": 19,
+            "baseline_f1": 1.0,
+            "experiment_f1": 1.0,
+            "delta_f1": 0.0,
+            "baseline_precision": 1.0,
+            "experiment_precision": 1.0,
+            "baseline_recall": 1.0,
+            "experiment_recall": 1.0
+          },
+          "writing_and_planning": {
+            "support": 15,
+            "baseline_f1": 1.0,
+            "experiment_f1": 1.0,
+            "delta_f1": 0.0,
+            "baseline_precision": 1.0,
+            "experiment_precision": 1.0,
+            "baseline_recall": 1.0,
+            "experiment_recall": 1.0
+          },
+          "communication": {
+            "support": 11,
+            "baseline_f1": 1.0,
+            "experiment_f1": 1.0,
+            "delta_f1": 0.0,
+            "baseline_precision": 1.0,
+            "experiment_precision": 1.0,
+            "baseline_recall": 1.0,
+            "experiment_recall": 1.0
+          },
+          "entertainment": {
+            "support": 13,
+            "baseline_f1": 1.0,
+            "experiment_f1": 1.0,
+            "delta_f1": 0.0,
+            "baseline_precision": 1.0,
+            "experiment_precision": 1.0,
+            "baseline_recall": 1.0,
+            "experiment_recall": 1.0
+          },
+          "social_media": {
+            "support": 11,
+            "baseline_f1": 1.0,
+            "experiment_f1": 1.0,
+            "delta_f1": 0.0,
+            "baseline_precision": 1.0,
+            "experiment_precision": 1.0,
+            "baseline_recall": 1.0,
+            "experiment_recall": 1.0
+          },
+          "shopping_and_browsing": {
+            "support": 19,
+            "baseline_f1": 1.0,
+            "experiment_f1": 1.0,
+            "delta_f1": 0.0,
+            "baseline_precision": 1.0,
+            "experiment_precision": 1.0,
+            "baseline_recall": 1.0,
+            "experiment_recall": 1.0
+          },
+          "system_and_idle": {
+            "support": 15,
+            "baseline_f1": 1.0,
+            "experiment_f1": 1.0,
+            "delta_f1": 0.0,
+            "baseline_precision": 1.0,
+            "experiment_precision": 1.0,
+            "baseline_recall": 1.0,
+            "experiment_recall": 1.0
+          },
+          "uncertain_or_mixed": {
+            "support": 15,
+            "baseline_f1": 1.0,
+            "experiment_f1": 1.0,
+            "delta_f1": 0.0,
+            "baseline_precision": 1.0,
+            "experiment_precision": 1.0,
+            "baseline_recall": 1.0,
+            "experiment_recall": 1.0
+          }
+        }
+      },
+      "row_level_flips": {
+        "fixed_count": 0,
+        "regressed_count": 0,
+        "net_accuracy_gain_rows": 0,
+        "fixed_samples": [],
+        "regressed_samples": []
+      }
+    },
+    "unseen_app_holdout": {
+      "train_rows": 789,
+      "eval_rows": 311,
+      "baseline_exp3_exact_v1": {
+        "metrics": {
+          "accuracy": 0.7138,
+          "macro_f1": 0.599,
+          "weighted_f1": 0.6666,
+          "per_class": {
+            "software_development": {
+              "precision": 0.7419,
+              "recall": 1.0,
+              "f1": 0.8519,
+              "support": 23
+            },
+            "technical_learning": {
+              "precision": 0.625,
+              "recall": 1.0,
+              "f1": 0.7692,
+              "support": 55
+            },
+            "academic_study": {
+              "precision": 0.5652,
+              "recall": 1.0,
+              "f1": 0.7222,
+              "support": 13
+            },
+            "research_and_reading": {
+              "precision": 1.0,
+              "recall": 0.3871,
+              "f1": 0.5581,
+              "support": 31
+            },
+            "writing_and_planning": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 10
+            },
+            "communication": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 19
+            },
+            "entertainment": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 26
+            },
+            "social_media": {
+              "precision": 0.573,
+              "recall": 1.0,
+              "f1": 0.7286,
+              "support": 51
+            },
+            "shopping_and_browsing": {
+              "precision": 1.0,
+              "recall": 0.449,
+              "f1": 0.6197,
+              "support": 49
+            },
+            "system_and_idle": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0
+            },
+            "uncertain_or_mixed": {
+              "precision": 1.0,
+              "recall": 0.5882,
+              "f1": 0.7407,
+              "support": 34
+            }
+          },
+          "confusion_matrix": [
+            [
+              23,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              55,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              13,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              19,
+              0,
+              12,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              10,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              11,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              26,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              51,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              27,
+              22,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              14,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              20
+            ]
+          ],
+          "labels": [
+            "software_development",
+            "technical_learning",
+            "academic_study",
+            "research_and_reading",
+            "writing_and_planning",
+            "communication",
+            "entertainment",
+            "social_media",
+            "shopping_and_browsing",
+            "system_and_idle",
+            "uncertain_or_mixed"
+          ],
+          "log_loss": 1.2945,
+          "brier_score": 0.509,
+          "ece": 0.2324,
+          "review_rate": 0.3666,
+          "high_conf_accuracy": 0.7259
+        },
+        "diagnostics": {
+          "total_rows": 311,
+          "total_errors": 89,
+          "high_conf_count": 197,
+          "high_conf_correct": 143,
+          "high_conf_incorrect": 54,
+          "low_conf_incorrect_caught": 35,
+          "high_conf_incorrect_rate_of_all_rows": 0.1736,
+          "high_conf_incorrect_rate_of_errors": 0.6067,
+          "mean_confidence_on_correct": 0.6696,
+          "mean_confidence_on_errors": 0.5765,
+          "by_app": {
+            "Cursor.exe": {
+              "total": 13,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Obsidian.exe": {
+              "total": 23,
+              "errors": 10,
+              "accuracy": 0.5652,
+              "high_conf_incorrect": 0
+            },
+            "brave.exe": {
+              "total": 275,
+              "errors": 79,
+              "accuracy": 0.7127,
+              "high_conf_incorrect": 54
+            }
+          },
+          "top_high_conf_error_pairs": {
+            "shopping_and_browsing -> social_media": 27,
+            "research_and_reading -> technical_learning": 19,
+            "uncertain_or_mixed -> technical_learning": 8
+          },
+          "calibration_bins": [
+            {
+              "bin": "0.1-0.2",
+              "count": 2,
+              "mean_confidence": 0.1965,
+              "empirical_accuracy": 0.5,
+              "abs_gap": 0.3035
+            },
+            {
+              "bin": "0.2-0.3",
+              "count": 50,
+              "mean_confidence": 0.2476,
+              "empirical_accuracy": 0.64,
+              "abs_gap": 0.3924
+            },
+            {
+              "bin": "0.3-0.4",
+              "count": 13,
+              "mean_confidence": 0.3448,
+              "empirical_accuracy": 0.6154,
+              "abs_gap": 0.2706
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 14,
+              "mean_confidence": 0.4566,
+              "empirical_accuracy": 0.7857,
+              "abs_gap": 0.3291
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 35,
+              "mean_confidence": 0.5504,
+              "empirical_accuracy": 0.7714,
+              "abs_gap": 0.221
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 26,
+              "mean_confidence": 0.6526,
+              "empirical_accuracy": 0.4231,
+              "abs_gap": 0.2296
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 78,
+              "mean_confidence": 0.7582,
+              "empirical_accuracy": 0.5128,
+              "abs_gap": 0.2454
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 71,
+              "mean_confidence": 0.8485,
+              "empirical_accuracy": 0.9859,
+              "abs_gap": 0.1374
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 22,
+              "mean_confidence": 0.9403,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.0597
+            }
+          ]
+        },
+        "fitted_feature_metadata": {
+          "categorical_features_in": [
+            "app_category",
+            "domain_category",
+            "prev_app_category"
+          ],
+          "domain_category_n_categories": 15,
+          "numeric_features_in": [
+            "duration_log",
+            "hour_sin",
+            "hour_cos"
+          ],
+          "tfidf_word_vocab_size": 724,
+          "tfidf_char_vocab_size": 2325,
+          "total_matrix_features": 3089
+        }
+      },
+      "experiment_domain_text_removed_v1": {
+        "metrics": {
+          "accuracy": 0.7042,
+          "macro_f1": 0.5959,
+          "weighted_f1": 0.6591,
+          "per_class": {
+            "software_development": {
+              "precision": 0.7931,
+              "recall": 1.0,
+              "f1": 0.8846,
+              "support": 23
+            },
+            "technical_learning": {
+              "precision": 0.55,
+              "recall": 1.0,
+              "f1": 0.7097,
+              "support": 55
+            },
+            "academic_study": {
+              "precision": 0.5652,
+              "recall": 1.0,
+              "f1": 0.7222,
+              "support": 13
+            },
+            "research_and_reading": {
+              "precision": 1.0,
+              "recall": 0.3871,
+              "f1": 0.5581,
+              "support": 31
+            },
+            "writing_and_planning": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 10
+            },
+            "communication": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 19
+            },
+            "entertainment": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 26
+            },
+            "social_media": {
+              "precision": 0.6125,
+              "recall": 0.9608,
+              "f1": 0.7481,
+              "support": 51
+            },
+            "shopping_and_browsing": {
+              "precision": 1.0,
+              "recall": 0.449,
+              "f1": 0.6197,
+              "support": 49
+            },
+            "system_and_idle": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0
+            },
+            "uncertain_or_mixed": {
+              "precision": 1.0,
+              "recall": 0.5588,
+              "f1": 0.717,
+              "support": 34
+            }
+          },
+          "confusion_matrix": [
+            [
+              23,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              55,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              13,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              19,
+              0,
+              12,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              10,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              6,
+              9,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              26,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              49,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              27,
+              22,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              15,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              19
+            ]
+          ],
+          "labels": [
+            "software_development",
+            "technical_learning",
+            "academic_study",
+            "research_and_reading",
+            "writing_and_planning",
+            "communication",
+            "entertainment",
+            "social_media",
+            "shopping_and_browsing",
+            "system_and_idle",
+            "uncertain_or_mixed"
+          ],
+          "log_loss": 1.2123,
+          "brier_score": 0.4731,
+          "ece": 0.1482,
+          "review_rate": 0.4277,
+          "high_conf_accuracy": 0.8258
+        },
+        "diagnostics": {
+          "total_rows": 311,
+          "total_errors": 92,
+          "high_conf_count": 178,
+          "high_conf_correct": 147,
+          "high_conf_incorrect": 31,
+          "low_conf_incorrect_caught": 61,
+          "high_conf_incorrect_rate_of_all_rows": 0.0997,
+          "high_conf_incorrect_rate_of_errors": 0.337,
+          "mean_confidence_on_correct": 0.679,
+          "mean_confidence_on_errors": 0.4872,
+          "by_app": {
+            "Cursor.exe": {
+              "total": 13,
+              "errors": 0,
+              "accuracy": 1.0,
+              "high_conf_incorrect": 0
+            },
+            "Obsidian.exe": {
+              "total": 23,
+              "errors": 10,
+              "accuracy": 0.5652,
+              "high_conf_incorrect": 0
+            },
+            "brave.exe": {
+              "total": 275,
+              "errors": 82,
+              "accuracy": 0.7018,
+              "high_conf_incorrect": 31
+            }
+          },
+          "top_high_conf_error_pairs": {
+            "research_and_reading -> technical_learning": 17,
+            "uncertain_or_mixed -> technical_learning": 13,
+            "shopping_and_browsing -> social_media": 1
+          },
+          "calibration_bins": [
+            {
+              "bin": "0.1-0.2",
+              "count": 9,
+              "mean_confidence": 0.184,
+              "empirical_accuracy": 0.0,
+              "abs_gap": 0.184
+            },
+            {
+              "bin": "0.2-0.3",
+              "count": 46,
+              "mean_confidence": 0.2407,
+              "empirical_accuracy": 0.7174,
+              "abs_gap": 0.4767
+            },
+            {
+              "bin": "0.3-0.4",
+              "count": 10,
+              "mean_confidence": 0.3497,
+              "empirical_accuracy": 0.5,
+              "abs_gap": 0.1503
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 23,
+              "mean_confidence": 0.4659,
+              "empirical_accuracy": 0.3478,
+              "abs_gap": 0.1181
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 45,
+              "mean_confidence": 0.5517,
+              "empirical_accuracy": 0.5778,
+              "abs_gap": 0.0261
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 37,
+              "mean_confidence": 0.656,
+              "empirical_accuracy": 0.5135,
+              "abs_gap": 0.1425
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 49,
+              "mean_confidence": 0.7483,
+              "empirical_accuracy": 0.7347,
+              "abs_gap": 0.0136
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 67,
+              "mean_confidence": 0.8561,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.1439
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 25,
+              "mean_confidence": 0.9383,
+              "empirical_accuracy": 1.0,
+              "abs_gap": 0.0617
+            }
+          ]
+        },
+        "fitted_feature_metadata": {
+          "categorical_features_in": [
+            "app_category",
+            "domain_category",
+            "prev_app_category"
+          ],
+          "domain_category_n_categories": 15,
+          "numeric_features_in": [
+            "duration_log",
+            "hour_sin",
+            "hour_cos"
+          ],
+          "tfidf_word_vocab_size": 673,
+          "tfidf_char_vocab_size": 2215,
+          "total_matrix_features": 2928
+        }
+      },
+      "comparison": {
+        "metric_deltas_exp_minus_base": {
+          "accuracy": -0.0096,
+          "macro_f1": -0.0031,
+          "weighted_f1": -0.0075,
+          "log_loss": -0.0822,
+          "brier_score": -0.0359,
+          "ece": -0.0842,
+          "review_rate": 0.0611,
+          "high_conf_accuracy": 0.0999,
+          "total_errors": 3,
+          "high_conf_incorrect": -23,
+          "low_conf_incorrect_caught": 26
+        },
+        "per_class_comparison": {
+          "software_development": {
+            "support": 23,
+            "baseline_f1": 0.8519,
+            "experiment_f1": 0.8846,
+            "delta_f1": 0.0327,
+            "baseline_precision": 0.7419,
+            "experiment_precision": 0.7931,
+            "baseline_recall": 1.0,
+            "experiment_recall": 1.0
+          },
+          "technical_learning": {
+            "support": 55,
+            "baseline_f1": 0.7692,
+            "experiment_f1": 0.7097,
+            "delta_f1": -0.0595,
+            "baseline_precision": 0.625,
+            "experiment_precision": 0.55,
+            "baseline_recall": 1.0,
+            "experiment_recall": 1.0
+          },
+          "academic_study": {
+            "support": 13,
+            "baseline_f1": 0.7222,
+            "experiment_f1": 0.7222,
+            "delta_f1": 0.0,
+            "baseline_precision": 0.5652,
+            "experiment_precision": 0.5652,
+            "baseline_recall": 1.0,
+            "experiment_recall": 1.0
+          },
+          "research_and_reading": {
+            "support": 31,
+            "baseline_f1": 0.5581,
+            "experiment_f1": 0.5581,
+            "delta_f1": 0.0,
+            "baseline_precision": 1.0,
+            "experiment_precision": 1.0,
+            "baseline_recall": 0.3871,
+            "experiment_recall": 0.3871
+          },
+          "writing_and_planning": {
+            "support": 10,
+            "baseline_f1": 0.0,
+            "experiment_f1": 0.0,
+            "delta_f1": 0.0,
+            "baseline_precision": 0.0,
+            "experiment_precision": 0.0,
+            "baseline_recall": 0.0,
+            "experiment_recall": 0.0
+          },
+          "communication": {
+            "support": 19,
+            "baseline_f1": 0.0,
+            "experiment_f1": 0.0,
+            "delta_f1": 0.0,
+            "baseline_precision": 0.0,
+            "experiment_precision": 0.0,
+            "baseline_recall": 0.0,
+            "experiment_recall": 0.0
+          },
+          "entertainment": {
+            "support": 26,
+            "baseline_f1": 1.0,
+            "experiment_f1": 1.0,
+            "delta_f1": 0.0,
+            "baseline_precision": 1.0,
+            "experiment_precision": 1.0,
+            "baseline_recall": 1.0,
+            "experiment_recall": 1.0
+          },
+          "social_media": {
+            "support": 51,
+            "baseline_f1": 0.7286,
+            "experiment_f1": 0.7481,
+            "delta_f1": 0.0195,
+            "baseline_precision": 0.573,
+            "experiment_precision": 0.6125,
+            "baseline_recall": 1.0,
+            "experiment_recall": 0.9608
+          },
+          "shopping_and_browsing": {
+            "support": 49,
+            "baseline_f1": 0.6197,
+            "experiment_f1": 0.6197,
+            "delta_f1": 0.0,
+            "baseline_precision": 1.0,
+            "experiment_precision": 1.0,
+            "baseline_recall": 0.449,
+            "experiment_recall": 0.449
+          },
+          "system_and_idle": {
+            "support": 0,
+            "baseline_f1": 0.0,
+            "experiment_f1": 0.0,
+            "delta_f1": 0.0,
+            "baseline_precision": 0.0,
+            "experiment_precision": 0.0,
+            "baseline_recall": 0.0,
+            "experiment_recall": 0.0
+          },
+          "uncertain_or_mixed": {
+            "support": 34,
+            "baseline_f1": 0.7407,
+            "experiment_f1": 0.717,
+            "delta_f1": -0.0237,
+            "baseline_precision": 1.0,
+            "experiment_precision": 1.0,
+            "baseline_recall": 0.5882,
+            "experiment_recall": 0.5588
+          }
+        }
+      },
+      "row_level_flips": {
+        "fixed_count": 0,
+        "regressed_count": 3,
+        "net_accuracy_gain_rows": -3,
+        "fixed_samples": [],
+        "regressed_samples": [
+          {
+            "sample_id": "boot_00528",
+            "app": "brave.exe",
+            "domain": "linkedin.com",
+            "true": "social_media",
+            "exp_pred": "technical_learning",
+            "base_conf": 0.2069,
+            "exp_conf": 0.2142
+          },
+          {
+            "sample_id": "boot_00389",
+            "app": "brave.exe",
+            "domain": "medium.com",
+            "true": "uncertain_or_mixed",
+            "exp_pred": "technical_learning",
+            "base_conf": 0.1989,
+            "exp_conf": 0.2055
+          },
+          {
+            "sample_id": "boot_00662",
+            "app": "brave.exe",
+            "domain": "linkedin.com",
+            "true": "social_media",
+            "exp_pred": "technical_learning",
+            "base_conf": 0.204,
+            "exp_conf": 0.2125
+          }
+        ]
+      }
+    }
+  }
+}

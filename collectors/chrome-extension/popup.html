@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Browser Activity Collector</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div>
+          <h1>Browser Collector</h1>
+          <p class="subtitle">Local API: 127.0.0.1:8001</p>
+        </div>
+        <label class="toggle" title="Pause or resume browser event collection">
+          <input type="checkbox" id="monitorToggle" checked />
+          <span class="slider"></span>
+        </label>
+      </header>
+
+      <section class="row">
+        <span id="apiBadge" class="badge badge-neutral">Checking...</span>
+        <span id="queueText" class="muted small"></span>
+      </section>
+
+      <section class="card">
+        <span class="muted small">Last captured tab</span>
+        <div id="lastDomain" class="domain">—</div>
+        <div id="lastPath" class="muted small">—</div>
+        <div id="lastTime" class="muted small"></div>
+      </section>
+
+      <section class="card">
+        <span class="muted small">Excluded domains (never recorded)</span>
+        <form id="excludeForm" class="exclude-form">
+          <input id="excludeInput" type="text" placeholder="e.g. bank.example.com" />
+          <button type="submit" class="btn">Add</button>
+        </form>
+        <ul id="excludeList" class="exclude-list"></ul>
+      </section>
+
+      <footer class="footer muted small">
+        No incognito • No query strings • No page text
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
